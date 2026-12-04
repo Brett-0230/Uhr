@@ -202,3 +202,78 @@ export function addCircleHole(shape: THREE.Shape, x: number, z: number, r: numbe
   }
   shape.holes.push(p);
 }
+
+/**
+ * 擠出並分成「頂／底面」與「側面（含倒角）」兩組，方便給不同材質：
+ * 頂面做日內瓦波紋等表面處理，側面與倒角做鏡面拋光。
+ * bevel > 0 時邊緣做倒角（anglage），外形尺寸不變。
+ */
+export function extrudeYSplit(shape: THREE.Shape, y0: number, h: number, curveSegments = 24, bevel = 0) {
+  const b = Math.min(bevel, h / 3);
+  const g = new THREE.ExtrudeGeometry(shape, {
+    depth: h - 2 * b,
+    curveSegments,
+    bevelEnabled: b > 0,
+    bevelThickness: b,
+    bevelSize: b,
+    bevelOffset: -b,
+    bevelSegments: 2,
+  });
+  g.rotateX(-Math.PI / 2);
+  g.translate(0, y0 + b, 0);
+  const pick = (groupIndex: number) => {
+    const out = new THREE.BufferGeometry();
+    const grp = g.groups.filter((gr) => gr.materialIndex === groupIndex);
+    for (const name of ['position', 'normal']) {
+      const src = g.getAttribute(name) as THREE.BufferAttribute;
+      const arr: number[] = [];
+      for (const gr of grp) for (let i = gr.start; i < gr.start + gr.count; i++) arr.push(src.getX(i), src.getY(i), src.getZ(i));
+      out.setAttribute(name, new THREE.Float32BufferAttribute(arr, 3));
+    }
+    return out;
+  };
+  const caps = pick(0);
+  const sides = pick(1);
+  g.dispose();
+  return { caps, sides };
+}
+
+/** 一字槽螺絲頭：兩個半圓柱中間留一道槽，下面墊一層完整圓盤 */
+export function screwHeadY(r: number, y0: number, h: number, angle = 0) {
+  const slot = r * 0.22;
+  const half = (sign: number) => {
+    const s = new THREE.Shape();
+    const t = Math.acos(slot / r);
+    const n = 16;
+    for (let i = 0; i <= n; i++) {
+      const a = -t + (2 * t * i) / n;
+      const x = Math.cos(a) * r * sign;
+      const y = Math.sin(a) * r;
+      if (i === 0) s.moveTo(x, y);
+      else s.lineTo(x, y);
+    }
+    s.closePath();
+    return s;
+  };
+  const base = cylinderY(r, y0, h * 0.45, 24);
+  const parts = [half(1), half(-1)].map((s) => extrudeY(s, y0 + h * 0.45, h * 0.55, 16));
+  const out = [base, ...parts];
+  out.forEach((g) => g.rotateY(angle));
+  return out;
+}
+
+/** 軸承寶石：中央有孔、表面微凸的紅寶石（車削體） */
+export function jewelY(r: number, y0: number) {
+  const hole = r * 0.22;
+  const pts = [
+    new THREE.Vector2(hole, y0),
+    new THREE.Vector2(r, y0),
+    new THREE.Vector2(r, y0 + 0.03),
+    new THREE.Vector2(r * 0.7, y0 + 0.07),
+    new THREE.Vector2(hole * 1.6, y0 + 0.085),
+    new THREE.Vector2(hole, y0 + 0.06),
+    new THREE.Vector2(hole, y0),
+  ];
+  const g = new THREE.LatheGeometry(pts, 32);
+  return g.toNonIndexed();
+}

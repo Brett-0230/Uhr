@@ -25,7 +25,10 @@ import {
   cylinderY,
   escapeWheelShape,
   extrudeY,
+  extrudeYSplit,
   gearShape,
+  jewelY,
+  screwHeadY,
   hairspringY,
   hullShape,
   ringY,
@@ -40,6 +43,11 @@ export interface ModelConfig {
   rotationDeg?: number;
   /** 自動上鍊：加上自動盤（rotor） */
   automatic?: boolean;
+  /**
+   * 夾板材質：rhodium = 鍍銠（瑞士常見，偏冷的銀白色）；
+   * german-silver = 德國銀（Glashütte 常見，偏暖的淡金色），寶石用金套筒加螺絲固定
+   */
+  plate?: 'rhodium' | 'german-silver';
 }
 
 interface PartData {
@@ -135,13 +143,20 @@ const mat = (name: string, color: string, metallic: number, roughness: number): 
     .setMetallicFactor(metallic)
     .setRoughnessFactor(roughness);
 };
+// 材質名稱以 finish_ 開頭：檢視器會依名稱換成對應的表面處理（見 src/lib/finishes.ts），
+// 其他 glTF 檢視器則直接使用這裡的基本顏色。
+const germanSilver = cfg.plate === 'german-silver';
+const plateColor = germanSilver ? '#d8ccb0' : '#cfd3d8';
 const M = {
-  brass: mat('brass', '#d4ab5f', 1, 0.32),
-  gilt: mat('gilt', '#e3c27a', 1, 0.4),
-  steel: mat('steel', '#a7b0ba', 1, 0.22),
-  blued: mat('blued_steel', '#3b5fa8', 1, 0.3),
-  plate: mat('rhodium', '#cfd3d8', 1, 0.42),
-  ruby: mat('ruby', '#b3123c', 0.1, 0.12),
+  brass: mat('finish_gold', '#d4ab5f', 1, 0.32),
+  gilt: mat('finish_gold', '#e3c27a', 1, 0.3),
+  steel: mat('finish_steel_polished', '#b4bcc6', 1, 0.18),
+  blued: mat('finish_blued', '#12308c', 1, 0.2),
+  plate: mat('finish_plate_perlage', plateColor, 1, 0.4),
+  bridge: mat('finish_bridge_geneva', plateColor, 1, 0.3),
+  bevel: mat('finish_bevel_polished', plateColor, 1, 0.08),
+  ruby: mat('finish_ruby', '#9e0a2c', 0, 0.05),
+  chaton: mat('finish_gold_polished', '#e8c97e', 1, 0.12),
 };
 
 function toPrimitiveGeometry(geoms: THREE.BufferGeometry[]) {
@@ -154,8 +169,22 @@ function toPrimitiveGeometry(geoms: THREE.BufferGeometry[]) {
   return mergeGeometries(clean, false)!;
 }
 
+/**
+ * 平面 UV：直接用機芯座標（mm）的 X、Z。所有夾板共用同一個座標，
+ * 日內瓦波紋才會像真的一樣連續橫跨不同夾板。
+ */
+function planarUV(g: THREE.BufferGeometry) {
+  const pos = g.getAttribute('position');
+  const uv = new Float32Array(pos.count * 2);
+  for (let i = 0; i < pos.count; i++) {
+    uv[i * 2] = pos.getX(i);
+    uv[i * 2 + 1] = -pos.getZ(i);
+  }
+  return uv;
+}
+
 /** 在 parent 底下加一個 mesh 子 node */
-function addMesh(parent: Node, name: string, material: Material, geoms: THREE.BufferGeometry[]) {
+function addMesh(parent: Node, name: string, material: Material, geoms: THREE.BufferGeometry[], opts: { uv?: boolean } = {}) {
   const g = toPrimitiveGeometry(geoms);
   g.applyMatrix4(XF);
   const pos = doc
@@ -169,6 +198,10 @@ function addMesh(parent: Node, name: string, material: Material, geoms: THREE.Bu
     .setArray(new Float32Array(g.getAttribute('normal').array))
     .setBuffer(buffer);
   const prim = doc.createPrimitive().setAttribute('POSITION', pos).setAttribute('NORMAL', nor).setMaterial(material);
+  if (opts.uv) {
+    const uv = doc.createAccessor(`${name}_uv`).setType('VEC2').setArray(planarUV(g)).setBuffer(buffer);
+    prim.setAttribute('TEXCOORD_0', uv);
+  }
   const mesh = doc.createMesh(name).addPrimitive(prim);
   const node = doc.createNode(name).setMesh(mesh);
   parent.addChild(node);
@@ -194,7 +227,9 @@ const arbor = (y0: number, y1: number, r = 0.22) => cylinderY(r, y0, y1 - y0, 20
   const n = part('main_plate');
   const s = new THREE.Shape();
   s.absarc(0, 0, RADIUS, 0, Math.PI * 2, false);
-  addMesh(n, 'main_plate_body', M.plate, [extrudeY(s, 0, Y.plateTop, 128)]);
+  const body = extrudeYSplit(s, 0, Y.plateTop, 128, 0.12);
+  addMesh(n, 'main_plate_body', M.plate, [body.caps], { uv: true });
+  addMesh(n, 'main_plate_edge', M.bevel, [body.sides]);
   // 下方軸承寶石
   const jewels = [C, Th, F, E, P, Bal].map((p) => {
     const g = cylinderY(0.45, Y.plateTop, 0.05, 24);
@@ -333,12 +368,49 @@ const arbor = (y0: number, y1: number, r = 0.22) => cylinderY(r, y0, y1 - y0, 20
 }
 
 // ---- 夾板 ----
-const jewelAt = (pts: V2[]) =>
-  pts.map((p) => {
-    const g = cylinderY(0.42, Y.bridge + Y.bridgeH, 0.05, 24);
-    g.translate(p.x, 0, p.z);
-    return g;
+const TOP = Y.bridge + Y.bridgeH;
+const BEVEL = 0.1;
+/** 夾板本體：頂面（日內瓦波紋）＋ 側面與倒角（拋光） */
+function bridgeBody(n: Node, name: string, s: THREE.Shape, segments = 48) {
+  const b = extrudeYSplit(s, Y.bridge, Y.bridgeH, segments, BEVEL);
+  addMesh(n, `${name}_body`, M.bridge, [b.caps], { uv: true });
+  addMesh(n, `${name}_bevel`, M.bevel, [b.sides]);
+}
+/** 燒藍螺絲 */
+let screwSeed = 1;
+function screwsAt(n: Node, name: string, pts: V2[], r = 0.48) {
+  const geoms = pts.flatMap((p) => {
+    screwSeed = (screwSeed * 9301 + 49297) % 233280; // 固定的偽隨機槽角度
+    const gs = screwHeadY(r, TOP, 0.26, (screwSeed / 233280) * Math.PI);
+    gs.forEach((g) => g.translate(p.x, 0, p.z));
+    return gs;
   });
+  addMesh(n, `${name}_screws`, M.blued, geoms);
+}
+/** 上方軸承：紅寶石嵌在拋光的套筒（德國銀夾板用金套筒加兩顆螺絲） */
+function jewelsAt(n: Node, name: string, pts: V2[]) {
+  const ruby: THREE.BufferGeometry[] = [];
+  const chaton: THREE.BufferGeometry[] = [];
+  const chatonScrews: V2[] = [];
+  for (const p of pts) {
+    const r = germanSilver ? 0.42 : 0.4;
+    const j = jewelY(r, TOP + (germanSilver ? 0.04 : 0));
+    j.translate(p.x, 0, p.z);
+    ruby.push(j);
+    const ring = ringY(germanSilver ? 0.78 : 0.5, r - 0.01, TOP, germanSilver ? 0.1 : 0.03);
+    ring.translate(p.x, 0, p.z);
+    chaton.push(ring);
+    if (germanSilver) {
+      const a = Math.atan2(p.z, p.x) + Math.PI / 2;
+      chatonScrews.push({ x: p.x + Math.cos(a) * 1.05, z: p.z + Math.sin(a) * 1.05 });
+      chatonScrews.push({ x: p.x - Math.cos(a) * 1.05, z: p.z - Math.sin(a) * 1.05 });
+    }
+  }
+  addMesh(n, `${name}_jewels`, M.ruby, ruby);
+  addMesh(n, `${name}_chatons`, M.chaton, chaton);
+  if (chatonScrews.length) screwsAt(n, `${name}_chaton`, chatonScrews, 0.2);
+}
+const mid = (a: V2, b: V2, k = 0.5): V2 => ({ x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k });
 
 {
   const n = part('barrel_bridge');
@@ -346,11 +418,15 @@ const jewelAt = (pts: V2[]) =>
     { x: B.x, z: B.z, r: R.barrel - 0.3 },
     { x: B.x * 1.75, z: B.z * 1.75, r: 2.0 },
   ]);
-  addMesh(n, 'barrel_bridge_body', M.plate, [extrudeY(s, Y.bridge, Y.bridgeH, 48)]);
-  // 棘輪（裝在夾板上，示意）
-  const ratchet = extrudeY(gearShape(60, 4.4), Y.bridge + Y.bridgeH, 0.35, 4);
+  bridgeBody(n, 'barrel_bridge', s);
+  // 棘輪（裝在夾板上，示意）與中央的大螺絲
+  const ratchet = extrudeY(gearShape(60, 4.4), TOP, 0.35, 4);
   ratchet.translate(B.x, 0, B.z);
   addMesh(n, 'barrel_bridge_ratchet', M.steel, [ratchet]);
+  const big = screwHeadY(1.1, TOP + 0.35, 0.3, 0.6);
+  big.forEach((g) => g.translate(B.x, 0, B.z));
+  addMesh(n, 'barrel_bridge_ratchet_screw', M.blued, big);
+  screwsAt(n, 'barrel_bridge', [{ x: B.x * 1.75, z: B.z * 1.75 }]);
 }
 
 {
@@ -362,8 +438,9 @@ const jewelAt = (pts: V2[]) =>
     { x: E.x, z: E.z, r: 1.1 },
   ]);
   addCircleHole(s, C.x, C.z, 0.32);
-  addMesh(n, 'train_bridge_body', M.plate, [extrudeY(s, Y.bridge, Y.bridgeH, 48)]);
-  addMesh(n, 'train_bridge_jewels', M.ruby, jewelAt([Th, F, E]));
+  bridgeBody(n, 'train_bridge', s);
+  jewelsAt(n, 'train_bridge', [Th, F, E]);
+  screwsAt(n, 'train_bridge', [mid(C, F, 0.55), mid(Th, E, 0.5)]);
 }
 
 {
@@ -373,8 +450,9 @@ const jewelAt = (pts: V2[]) =>
     { x: P.x, z: P.z, r: 0.8 },
     { x: out.x, z: out.z, r: 0.9 },
   ]);
-  addMesh(n, 'pallet_bridge_body', M.plate, [extrudeY(s, Y.bridge, Y.bridgeH, 32)]);
-  addMesh(n, 'pallet_bridge_jewels', M.ruby, jewelAt([P]));
+  bridgeBody(n, 'pallet_bridge', s, 32);
+  jewelsAt(n, 'pallet_bridge', [P]);
+  screwsAt(n, 'pallet_bridge', [out], 0.42);
 }
 
 {
@@ -386,8 +464,9 @@ const jewelAt = (pts: V2[]) =>
     { x: anchor.x, z: anchor.z, r: 2.4 },
   ]);
   addCircleHole(s, Bal.x, Bal.z, 0.22);
-  addMesh(n, 'balance_cock_body', M.plate, [extrudeY(s, Y.bridge, Y.bridgeH, 48)]);
-  addMesh(n, 'balance_cock_jewels', M.ruby, jewelAt([Bal]));
+  bridgeBody(n, 'balance_cock', s);
+  jewelsAt(n, 'balance_cock', [Bal]);
+  screwsAt(n, 'balance_cock', [anchor], 0.55);
 }
 
 // ---- 自動盤 ----
@@ -403,7 +482,9 @@ if (cfg.automatic) {
   const rim = new THREE.Shape();
   rim.absarc(0, 0, rOut, Math.PI * 0.05, Math.PI * 0.95, false);
   rim.absarc(0, 0, rOut - 2.4, Math.PI * 0.95, Math.PI * 0.05, true);
-  addMesh(n, 'rotor_plate', M.plate, [extrudeY(sector, plateY, 0.35, 64)]);
+  const rp = extrudeYSplit(sector, plateY, 0.35, 64, 0.08);
+  addMesh(n, 'rotor_plate', M.bridge, [rp.caps], { uv: true });
+  addMesh(n, 'rotor_plate_bevel', M.bevel, [rp.sides]);
   addMesh(n, 'rotor_weight', M.gilt, [extrudeY(rim, plateY - 0.25, 0.85, 64)]);
   addMesh(n, 'rotor_bearing', M.steel, [cylinderY(1.8, plateY - 0.3, 0.75, 48), cylinderY(0.6, plateY + 0.4, 0.15, 24)]);
 }

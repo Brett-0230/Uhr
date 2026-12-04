@@ -13,6 +13,8 @@ export function Controls({ data }: { data: CaliberData }) {
   const transparent = useViewerStore((s) => s.transparent);
   const setTransparentMany = useViewerStore((s) => s.setTransparentMany);
   const requestFit = useViewerStore((s) => s.requestFit);
+  const quality = useViewerStore((s) => s.quality);
+  const setQuality = useViewerStore((s) => s.setQuality);
 
   // 依 transparentGroup 分組（例如 plates = 夾板）
   const groups = new Map<string, string[]>();
@@ -67,6 +69,14 @@ export function Controls({ data }: { data: CaliberData }) {
         <button className="toggle" onClick={requestFit}>
           ⟲ 重設視角
         </button>
+        <div className="segmented" role="group" aria-label="畫質">
+          <button className={quality === 'high' ? 'on' : ''} onClick={() => setQuality('high')} aria-pressed={quality === 'high'}>
+            高畫質
+          </button>
+          <button className={quality === 'low' ? 'on' : ''} onClick={() => setQuality('low')} aria-pressed={quality === 'low'}>
+            省電
+          </button>
+        </div>
       </div>
     </div>
   );

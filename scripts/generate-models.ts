@@ -26,7 +26,7 @@ export const MODEL_CONFIGS: ModelConfig[] = [
   { id: 'patek-324sc', diameterMm: 27.0, rotationDeg: -75, automatic: true },
   { id: 'ap-3120', diameterMm: 26.6, rotationDeg: 120, automatic: true },
   { id: 'jlc-899', diameterMm: 26.0, rotationDeg: -160, automatic: true },
-  { id: 'lange-l121', diameterMm: 30.6, rotationDeg: 25 },
+  { id: 'lange-l121', diameterMm: 30.6, rotationDeg: 25, plate: 'german-silver' },
 ];
 
 const only = process.argv[2];

@@ -7,6 +7,7 @@ import { dracoPath, modelUrl } from '../../lib/loadCaliber';
 import type { TrainKinematics } from '../../lib/kinematics';
 import { balanceAngle, escapeWheelAngle, palletAngle, type EscapementParams } from '../../lib/escapement';
 import { useViewerStore } from '../../store/viewerStore';
+import { createFinishMaterial } from '../../lib/finishes';
 
 interface PartRuntime {
   part: CaliberPart;
@@ -41,6 +42,7 @@ export function CaliberModel({ data, kinematics }: Props) {
   const gltf = useGLTF(modelUrl(data.id), dracoPath);
   // 模型單位 → mm
   const scale = data.modelScale ?? 1;
+  const quality = useViewerStore((s) => s.quality);
 
   // 複製場景與材質，讓每個零件可以獨立高亮、半透明
   const { root, parts, partNames } = useMemo(() => {
@@ -70,7 +72,8 @@ export function CaliberModel({ data, kinematics }: Props) {
         const mesh = o as THREE.Mesh;
         if (!mesh.isMesh) return;
         const cloneMat = (m: THREE.Material) => {
-          const c = (m as THREE.MeshStandardMaterial).clone();
+          // finish_ 材質換成對應的表面處理，其餘複製一份
+          const c = createFinishMaterial(m, quality);
           c.userData.baseOpacity = c.opacity;
           c.userData.baseTransparent = c.transparent;
           c.userData.baseEmissive = c.emissive?.clone() ?? new THREE.Color(0);
@@ -93,7 +96,7 @@ export function CaliberModel({ data, kinematics }: Props) {
       });
     }
     return { root, parts, partNames };
-  }, [gltf.scene, data, scale]);
+  }, [gltf.scene, data, scale, quality]);
 
   // 釋放複製出來的材質
   useEffect(

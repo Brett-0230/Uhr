@@ -1,9 +1,32 @@
 import { useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { loadCatalog, TYPE_LABEL } from '../lib/loadCaliber';
+import { loadCaliber, loadCatalog, TYPE_LABEL } from '../lib/loadCaliber';
 import { useAsync } from '../lib/useAsync';
 import { BrandLogo } from '../components/BrandLogo';
 import { CaliberCard } from '../components/CaliberCard';
+import { WatchCard } from '../components/WatchCard';
+import type { CaliberIndexEntry } from '../types/caliber';
+
+/** 一款機芯：機芯卡片＋下方使用此機芯的錶款 */
+function CaliberSection({ entry }: { entry: CaliberIndexEntry }) {
+  const { data } = useAsync(() => loadCaliber(entry.id), [entry.id]);
+  const watches = data?.watches ?? [];
+  return (
+    <section className="caliber-section">
+      <CaliberCard entry={entry} />
+      {watches.length > 0 && (
+        <div className="watch-strip">
+          <h3>使用此機芯的錶款</h3>
+          <div className="watch-grid">
+            {watches.map((w) => (
+              <WatchCard key={`${w.brand}-${w.name}-${w.reference ?? ''}`} watch={w} compact />
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
 
 export function BrandPage() {
   const { brandId = '' } = useParams();
@@ -43,6 +66,15 @@ export function BrandPage() {
           </h1>
           <p className="sub">{[brand.country, brand.founded && `${brand.founded} 年創立`].filter(Boolean).join(' · ')}</p>
           {brand.description && <p className="brand-desc">{brand.description}</p>}
+          {brand.logoCredit && (
+            <p className="credit">
+              標誌：
+              <a href={brand.logoCredit.url} target="_blank" rel="noreferrer">
+                Wikimedia Commons
+              </a>
+              （{brand.logoCredit.license}）。商標權屬於 {brand.name}。
+            </p>
+          )}
         </div>
       </header>
 
@@ -67,9 +99,9 @@ export function BrandPage() {
         <span className="count">共 {calibers.length} 款機芯</span>
       </section>
 
-      <div className="card-grid">
+      <div className="caliber-sections">
         {calibers.map((c) => (
-          <CaliberCard key={c.id} entry={c} />
+          <CaliberSection key={c.id} entry={c} />
         ))}
       </div>
       {calibers.length === 0 && <p className="page-message">這個品牌目前沒有符合條件的機芯。</p>}

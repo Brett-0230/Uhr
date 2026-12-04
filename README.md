@@ -82,13 +82,19 @@ src/
   "founded": 1832,
   "description": "一段簡介",
   "accent": "#1f4e79",
-  "logo": "longines.svg"
+  "logo": "longines.svg",
+  "logoCredit": {
+    "author": "…",
+    "license": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:…"
+  }
 }
 ```
 
 - `id`：小寫英數，機芯資料用它來指定品牌
 - `accent`：標誌圖塊外圈的顏色
-- `logo`（選填）：放在 `public/brands/` 的圖檔名稱（SVG 或 PNG，建議正方形、透明背景）。沒有提供時，會用品牌名稱自動產生文字標誌。網站預設**不附任何官方商標**；如果要放品牌的官方標誌，請自行確認使用權限
+- `logo`（選填）：放在 `public/brands/` 的圖檔名稱（SVG 或 PNG，建議正方形、透明背景）。沒有提供時，會用品牌名稱自動產生文字標誌
+- `logoCredit`（選填）：標誌的出處，顯示在品牌頁上。目前 ETA、Seiko、Rolex、Omega 的標誌取自 Wikimedia Commons 上標為 Public domain（文字標誌不足以構成著作）的檔案；**商標權仍屬各品牌所有**，本專案只用於辨識品牌。Sellita 與 Miyota 用自動產生的文字標誌
 - 品牌的順序就是首頁顯示的順序
 
 ## 新增一款機芯
@@ -155,6 +161,21 @@ src/
       },
       "explode": { "direction": [0, 1, 0], "distance": 10 },  // 模型座標方向、mm
       "transparentGroup": "plates"       // 選填：同群組可一鍵半透明
+    }
+  ],
+  "watches": [                          // 選填：使用這款機芯的錶款
+    {
+      "brand": "Panerai",                // 錶款品牌（不一定是機芯品牌）
+      "name": "Luminor Marina",
+      "reference": "PAM 111",            // 選填：型號
+      "note": "使用改造版機芯等補充說明",   // 選填
+      "image": {                         // 選填：沒有就顯示示意圖「尚無照片」
+        "src": "images/watches/xxx.jpg", // 相對於 public/
+        "alt": "…",
+        "caption": "照片為機芯特寫",       // 選填
+        "credit": { "author": "…", "license": "CC BY 2.0", "licenseUrl": "…", "url": "圖片原始頁面" }
+      },
+      "sources": [{ "title": "…", "url": "…" }]  // 錶款使用這款機芯的出處
     }
   ],
   "sources": [{ "title": "…", "url": "…", "note": "…" }]
@@ -264,6 +285,14 @@ npm run validate
 npm run dev
 ```
 
+### 錶款與圖片
+
+- 錶款會顯示在品牌頁每款機芯的下方，以及機芯頁側欄的「錶款」分頁
+- 每個錶款都要附 `sources`，說明為什麼確認它使用這款機芯；找不到出處的不收錄
+- 圖片放在 `public/images/watches/`，建議寬 800 px 左右的 JPG（目前的照片都縮到 800 px、品質 82）
+- **只使用可以合法轉載的圖片**（例如 Wikimedia Commons 上 CC BY、CC BY-SA、CC0、Public domain 的檔案），並在 `credit` 填入作者、授權與原始頁面；CC 授權要求標示作者與授權，介面會自動顯示。不要用品牌官網或電商的商品照
+- `npm run validate` 會檢查圖片檔是否存在，缺少 `credit` 時會發出警告
+
 ---
 
 ## 目前收錄的機芯與資料現況
@@ -279,6 +308,8 @@ npm run dev
 | Miyota | 9015 | 自動 | 26.0 mm | 28,800 vph |
 
 規格數字都附有來源（見各 `data.json` 的 `sources`），來源之間不一致的地方記在 `specNotes`。
+
+**錶款**：每款機芯收錄 1–4 款確定使用它（或以它為基礎改造）的錶款，各自附出處。有照片的是 Commons 上找得到合適授權照片的錶款，其餘顯示「尚無照片」的示意圖；部分照片是同系列相近型號或機芯特寫，會在說明中註明。
 
 **3D 模型全部是 `scripts/caliber-model.ts` 產生的通用示意模型**：同一套簡化佈局依各機芯直徑縮放並旋轉，自動上鍊機芯加上自動盤。它不代表各型號的實際輪系位置（例如中央秒針的配置），也省略了自動上鍊輪系、日期機構與 Omega 1861 的計時機構。換成真實模型時，只要 node 名稱與原點符合上面的規則即可。
 

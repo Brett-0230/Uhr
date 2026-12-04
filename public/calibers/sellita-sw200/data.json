@@ -323,6 +323,56 @@
       "transparentGroup": "rotor"
     }
   ],
+  "watches": [
+    {
+      "brand": "Oris",
+      "name": "Divers Sixty-Five",
+      "reference": "01 733 7707",
+      "note": "Oris 733 機芯，以 Sellita SW200-1 為基礎。",
+      "image": {
+        "src": "images/watches/oris-divers-sixty-five.jpg",
+        "alt": "Oris Divers Sixty-Five",
+        "credit": {
+          "author": "Wiki Peter Jan",
+          "license": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Oris_Divers_Sixtyfive.jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      },
+      "sources": [
+        {
+          "title": "Wikimedia Commons 照片說明",
+          "url": "https://commons.wikimedia.org/wiki/File:Oris_Divers_Sixtyfive.jpg"
+        },
+        {
+          "title": "The Watch Company：The Sellita SW200 guide",
+          "url": "https://www.thewatchcompany.com/blog/recommended/the-sellita-sw200-guide/"
+        }
+      ]
+    },
+    {
+      "brand": "Sinn",
+      "name": "556 I RS",
+      "note": "使用 SW200-1 的變體。",
+      "sources": [
+        {
+          "title": "The Watch Company：The Sellita SW200 guide",
+          "url": "https://www.thewatchcompany.com/blog/recommended/the-sellita-sw200-guide/"
+        }
+      ]
+    },
+    {
+      "brand": "Oris",
+      "name": "Aquis Titanium Date",
+      "note": "以 SW200-1 為基礎的 Oris 機芯。",
+      "sources": [
+        {
+          "title": "The Watch Company：The Sellita SW200 guide",
+          "url": "https://www.thewatchcompany.com/blog/recommended/the-sellita-sw200-guide/"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "Sellita：產品目錄 2026–2027",

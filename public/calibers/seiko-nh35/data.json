@@ -323,6 +323,39 @@
       "transparentGroup": "rotor"
     }
   ],
+  "watches": [
+    {
+      "brand": "Invicta",
+      "name": "Pro Diver",
+      "reference": "8926OB",
+      "image": {
+        "src": "images/watches/invicta-pro-diver-8926.jpg",
+        "alt": "Invicta Pro Diver 8926",
+        "credit": {
+          "author": "Stefan Bellini",
+          "license": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Invicta_Mens_Automatic_Pro_Diver_Watch_8926_(edited,_without_background).jpg",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      "sources": [
+        {
+          "title": "Two Broke Watch Snobs：Invicta Pro Diver review",
+          "url": "https://twobrokewatchsnobs.com/invicta-pro-diver-review-8926ob/"
+        }
+      ]
+    },
+    {
+      "brand": "Dan Henry",
+      "name": "1970 Automatic Diver 40",
+      "sources": [
+        {
+          "title": "Watchbase：Time Module NH35A",
+          "url": "https://watchbase.com/time-module/caliber/nh35a"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "TMI NH35 規格表（Scribd 轉載）",

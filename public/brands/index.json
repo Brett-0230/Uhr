@@ -4,7 +4,13 @@
     "name": "ETA",
     "country": "瑞士",
     "description": "Swatch 集團旗下的機芯製造商，供應大量瑞士品牌使用的通用機芯；旗下也包含源自 Unitas 的懷錶機芯系列。",
-    "accent": "#c8102e"
+    "accent": "#c8102e",
+    "logo": "eta.png",
+    "logoCredit": {
+      "author": "ETA SA",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:ETA_SA_Logo.svg"
+    }
   },
   {
     "id": "sellita",
@@ -21,7 +27,13 @@
     "country": "日本",
     "founded": 1881,
     "description": "日本鐘錶集團，從機芯、游絲到外殼都能自製；NH 系列機芯也供應給許多外部品牌。",
-    "accent": "#2b3a67"
+    "accent": "#2b3a67",
+    "logo": "seiko.svg",
+    "logoCredit": {
+      "author": "Seiko",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Seiko_logo.svg"
+    }
   },
   {
     "id": "rolex",
@@ -30,7 +42,13 @@
     "country": "瑞士",
     "founded": 1905,
     "description": "自製機芯的瑞士品牌，以堅固耐用、穩定精準的自動上鍊機芯著稱。",
-    "accent": "#0b6e4f"
+    "accent": "#0b6e4f",
+    "logo": "rolex.svg",
+    "logoCredit": {
+      "author": "Rolex SA",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Rolex_wordmark_logo.svg"
+    }
   },
   {
     "id": "omega",
@@ -39,7 +57,13 @@
     "country": "瑞士",
     "founded": 1848,
     "description": "瑞士品牌，Speedmaster 計時錶曾隨阿波羅任務登月，近年以同軸擒縱機芯為主力。",
-    "accent": "#a6192e"
+    "accent": "#a6192e",
+    "logo": "omega.svg",
+    "logoCredit": {
+      "author": "Omega",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Omega_Logo.svg"
+    }
   },
   {
     "id": "miyota",

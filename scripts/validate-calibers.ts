@@ -71,9 +71,14 @@ for (const entry of index) {
     if (!partNames.has(sanitize(n.getName()))) console.warn(`  ⚠ glb 頂層 node「${n.getName()}」沒有對應的零件資料（會顯示但無法點選）`);
   }
 
+  for (const w of data.watches ?? []) {
+    if (w.image && !existsSync(resolve(root, '..', w.image.src))) err(`錶款「${w.brand} ${w.name}」的圖片不存在：public/${w.image.src}`);
+    if (w.image && !w.image.credit) console.warn(`  ⚠ 錶款「${w.brand} ${w.name}」的圖片沒有標示出處（credit）`);
+  }
+
   const todos = data.parts.flatMap((p) => (p.todo ?? []).map((t) => `${p.meshName}: ${t}`));
   if (todos.length) console.log(`  TODO（${todos.length}）：\n    - ${todos.join('\n    - ')}`);
-  console.log(`  ${data.parts.length} 個零件、glb 共 ${nodeNames.size} 個 node`);
+  console.log(`  ${data.parts.length} 個零件、glb 共 ${nodeNames.size} 個 node、${data.watches?.length ?? 0} 款錶`);
 }
 
 for (const b of brands) {

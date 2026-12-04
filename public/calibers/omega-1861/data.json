@@ -302,6 +302,29 @@
       "transparentGroup": "plates"
     }
   ],
+  "watches": [
+    {
+      "brand": "Omega",
+      "name": "Speedmaster Professional Moonwatch",
+      "reference": "3570.50、311.30.42.30.01.005 等",
+      "note": "1996 年起的登月錶使用 1861；2021 年起新款改用同軸擒縱的 3861。",
+      "image": {
+        "src": "images/watches/omega-speedmaster-professional.jpg",
+        "alt": "Omega Speedmaster Professional",
+        "credit": {
+          "author": "Torsten Bolten",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:OMEGA-Speedmaster-Professional-Front_(cropped).jpg"
+        }
+      },
+      "sources": [
+        {
+          "title": "Bob's Watches：Speedmaster 1861 vs 1863",
+          "url": "https://www.bobswatches.com/rolex-blog/omega/omega-speedmaster-moonwatch-1861-vs-1863.html"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "Omega 1861 技術文件（boley）",

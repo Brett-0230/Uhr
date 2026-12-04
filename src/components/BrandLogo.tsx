@@ -8,7 +8,7 @@ import { brandLogoUrl } from '../lib/loadCaliber';
 export function BrandLogo({ brand, size = 'md' }: { brand: Brand; size?: 'md' | 'lg' }) {
   const url = brandLogoUrl(brand);
   return (
-    <div className={`brand-logo ${size}`} style={{ '--accent': brand.accent ?? '#d4ab5f' } as React.CSSProperties}>
+    <div className={`brand-logo ${size} ${url ? 'has-image' : ''}`} style={{ '--accent': brand.accent ?? '#d4ab5f' } as React.CSSProperties}>
       {url ? (
         <img src={url} alt={brand.name} />
       ) : (

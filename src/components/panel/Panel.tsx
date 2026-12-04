@@ -8,8 +8,9 @@ import { Controls } from './Controls';
 import { PartList } from './PartList';
 import { PartDetail } from './PartDetail';
 import { SpecTable } from './SpecTable';
+import { WatchCard } from '../WatchCard';
 
-type Tab = 'parts' | 'specs';
+type Tab = 'parts' | 'watches' | 'specs';
 
 interface Props {
   data: CaliberData;
@@ -93,8 +94,11 @@ export function Panel({ data, kinematics, sheetOpen, onSheetToggle }: Props) {
         <button role="tab" aria-selected={tab === 'parts'} className={tab === 'parts' ? 'on' : ''} onClick={() => setTab('parts')}>
           零件
         </button>
+        <button role="tab" aria-selected={tab === 'watches'} className={tab === 'watches' ? 'on' : ''} onClick={() => setTab('watches')}>
+          錶款{data.watches?.length ? `（${data.watches.length}）` : ''}
+        </button>
         <button role="tab" aria-selected={tab === 'specs'} className={tab === 'specs' ? 'on' : ''} onClick={() => setTab('specs')}>
-          規格與來源
+          規格
         </button>
       </nav>
 
@@ -108,6 +112,14 @@ export function Panel({ data, kinematics, sheetOpen, onSheetToggle }: Props) {
             )}
             <PartList data={data} />
           </>
+        ) : tab === 'watches' ? (
+          <div className="watch-list">
+            {data.watches?.length ? (
+              data.watches.map((w) => <WatchCard key={`${w.brand}-${w.name}-${w.reference ?? ''}`} watch={w} />)
+            ) : (
+              <p className="hint">還沒有收錄使用這款機芯的錶款。</p>
+            )}
+          </div>
         ) : (
           <SpecTable data={data} kinematics={kinematics} />
         )}

@@ -688,3 +688,129 @@ button {
     font-size: 20px;
   }
 }
+
+/* ---------- 錶款 ---------- */
+.brand-logo.has-image {
+  background: radial-gradient(circle at 50% 35%, #ffffff, #e9e6df 75%);
+}
+.brand-logo.has-image img {
+  width: 70%;
+  height: 70%;
+}
+.credit {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+.credit a {
+  color: var(--muted);
+}
+.caliber-sections {
+  display: grid;
+  gap: 28px;
+}
+.caliber-section {
+  display: grid;
+  gap: 12px;
+}
+.caliber-section > .caliber-card {
+  max-width: 560px;
+}
+.watch-strip h3 {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 8px;
+  letter-spacing: 0.04em;
+}
+.watch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+.watch-card {
+  margin: 0;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.watch-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #0d0f12;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.watch-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.watch-placeholder {
+  width: 52%;
+  height: 70%;
+}
+.watch-placeholder .strap {
+  fill: #2a2e35;
+}
+.watch-placeholder .case {
+  fill: #3a404a;
+}
+.watch-placeholder .dial {
+  fill: #1b1e23;
+}
+.watch-placeholder .tick,
+.watch-placeholder .hand {
+  stroke: #6c7480;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.no-photo {
+  position: absolute;
+  bottom: 6px;
+  right: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.watch-card figcaption {
+  padding: 10px 12px 12px;
+  font-size: 13px;
+}
+.watch-brand {
+  color: var(--accent);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.watch-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+.watch-ref {
+  color: var(--muted);
+  font-size: 12px;
+}
+.watch-note {
+  color: #c4c2bc;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.watch-list {
+  display: grid;
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .watch-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .watch-card figcaption {
+    padding: 8px 9px 10px;
+  }
+}

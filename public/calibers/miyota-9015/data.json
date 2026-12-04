@@ -323,6 +323,60 @@
       "transparentGroup": "rotor"
     }
   ],
+  "watches": [
+    {
+      "brand": "Techné",
+      "name": "Harrier",
+      "reference": "363",
+      "image": {
+        "src": "images/watches/techne-harrier-363.jpg",
+        "alt": "Techné Harrier Ref. 363",
+        "credit": {
+          "author": "Franck J.",
+          "license": "CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Techn%C3%A9_Harrier_Ref._363_(Miyota_9015),_versions_132_%26_031.jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      "sources": [
+        {
+          "title": "Wikimedia Commons 照片說明",
+          "url": "https://commons.wikimedia.org/wiki/File:Techn%C3%A9_Harrier_Ref._363_(Miyota_9015),_versions_132_%26_031.jpg"
+        }
+      ]
+    },
+    {
+      "brand": "Boldr",
+      "name": "Odyssey Freediver",
+      "sources": [
+        {
+          "title": "Caliber Corner：Miyota 9015",
+          "url": "https://calibercorner.com/miyota-caliber-9015/"
+        }
+      ]
+    },
+    {
+      "brand": "Defakto",
+      "name": "Eins",
+      "reference": "4.EIN-M101",
+      "sources": [
+        {
+          "title": "Watchbase：Miyota 9015",
+          "url": "https://watchbase.com/miyota/caliber/9015"
+        }
+      ]
+    },
+    {
+      "brand": "Vaer",
+      "name": "D5 Diver（9015 版本）",
+      "sources": [
+        {
+          "title": "Caliber Corner：Miyota 9015",
+          "url": "https://calibercorner.com/miyota-caliber-9015/"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "Miyota：9015 產品頁",

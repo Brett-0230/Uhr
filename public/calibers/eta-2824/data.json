@@ -323,6 +323,53 @@
       "transparentGroup": "rotor"
     }
   ],
+  "watches": [
+    {
+      "brand": "Tudor",
+      "name": "Heritage Black Bay（第一代）",
+      "reference": "79220",
+      "note": "2012 年的第一代 Black Bay 使用 ETA 2824-2；之後改用自製機芯。",
+      "sources": [
+        {
+          "title": "Time+Tide：7 watches powered by the ETA 2824",
+          "url": "https://timeandtidewatches.com/?p=11571"
+        }
+      ]
+    },
+    {
+      "brand": "Hamilton",
+      "name": "Khaki Field Auto",
+      "reference": "H70455553",
+      "note": "較早的型號使用 2824-2；新款改用以 2824-2 為基礎的 H-10 機芯。",
+      "sources": [
+        {
+          "title": "Watchbase：ETA 2824-2",
+          "url": "https://watchbase.com/eta/caliber/2824-2"
+        }
+      ]
+    },
+    {
+      "brand": "Stowa",
+      "name": "Antea（自動上鍊版）",
+      "image": {
+        "src": "images/watches/stowa-antea-eta2824.jpg",
+        "alt": "Stowa Antea 錶背中的 ETA 2824 機芯",
+        "credit": {
+          "author": "Guy Sie",
+          "license": "CC BY-SA 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Stowa_Antea_ETA_2824_macro_(3389998183).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        "caption": "照片為錶背中的 ETA 2824 機芯特寫。"
+      },
+      "sources": [
+        {
+          "title": "Wikimedia Commons 照片說明",
+          "url": "https://commons.wikimedia.org/wiki/File:Stowa_Antea_ETA_2824_macro_(3389998183).jpg"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "ETA：2824-2 產品頁",

@@ -323,6 +323,74 @@
       "transparentGroup": "rotor"
     }
   ],
+  "watches": [
+    {
+      "brand": "Rolex",
+      "name": "Submariner Date（鋼金）",
+      "reference": "16613",
+      "note": "與 16610（全鋼，1988–2010）同一代的 Submariner Date。",
+      "image": {
+        "src": "images/watches/rolex-submariner-date.jpg",
+        "alt": "Rolex Submariner Date 鋼金藍面",
+        "credit": {
+          "author": "User:Eternalsleeper",
+          "license": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Rolex_Oyster_Perpetual_Date_Submariner_Watch.JPG"
+        }
+      },
+      "sources": [
+        {
+          "title": "BeckerTime：Rolex Caliber 3135",
+          "url": "https://beckertime.com/blog/the-beckertime-firsts-series-the-rolex-caliber-3135/"
+        }
+      ]
+    },
+    {
+      "brand": "Rolex",
+      "name": "Submariner Date",
+      "reference": "116610LN",
+      "note": "2010–2020 年，3135 最後使用的型號之一，之後由 126610LN（3235）接替。",
+      "sources": [
+        {
+          "title": "Caliber Corner：Rolex 3135",
+          "url": "https://calibercorner.com/rolex-caliber-3135"
+        }
+      ]
+    },
+    {
+      "brand": "Rolex",
+      "name": "Sea-Dweller",
+      "reference": "16600",
+      "note": "約 1989–2009 年，具氦氣排放閥、防水 1,220 m。",
+      "image": {
+        "src": "images/watches/rolex-sea-dweller-16600.jpg",
+        "alt": "Rolex Sea-Dweller 16600",
+        "credit": {
+          "author": "John Torcasio",
+          "license": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Rolex_Sea_Dweller_16600.jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      },
+      "sources": [
+        {
+          "title": "BeckerTime：Rolex Caliber 3135",
+          "url": "https://beckertime.com/blog/the-beckertime-firsts-series-the-rolex-caliber-3135/"
+        }
+      ]
+    },
+    {
+      "brand": "Rolex",
+      "name": "Yacht-Master",
+      "reference": "16622",
+      "sources": [
+        {
+          "title": "Bob's Watches：Rolex 3135 movement",
+          "url": "https://www.bobswatches.com/rolex-blog/editorial/rolex-3135-movement.html"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "Watchbase：Rolex caliber 3135",

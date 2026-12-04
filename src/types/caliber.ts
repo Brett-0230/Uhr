@@ -83,6 +83,38 @@ export interface CaliberPart {
   transparentGroup?: string;
 }
 
+/** 圖片出處（Wikimedia Commons 等），CC 授權需要顯示作者與授權 */
+export interface ImageCredit {
+  author: string;
+  license: string;
+  licenseUrl?: string;
+  /** 圖片的原始頁面 */
+  url: string;
+}
+
+export interface ImageRef {
+  /** 相對於 public/ 的路徑，例如 "images/watches/xxx.jpg" */
+  src: string;
+  alt?: string;
+  /** 圖片說明（例如「照片為機芯特寫」） */
+  caption?: string;
+  credit?: ImageCredit;
+}
+
+/** 使用這款機芯的錶款 */
+export interface Watch {
+  /** 錶款品牌（不一定是機芯品牌） */
+  brand: string;
+  /** 錶款名稱 */
+  name: string;
+  /** 型號／參考編號 */
+  reference?: string;
+  /** 補充說明，例如使用的是改造版機芯、年份 */
+  note?: string;
+  image?: ImageRef;
+  sources?: CaliberSource[];
+}
+
 export interface CaliberSource {
   title: string;
   url?: string;
@@ -105,6 +137,8 @@ export interface CaliberData {
    */
   modelScale?: number;
   parts: CaliberPart[];
+  /** 使用這款機芯的錶款 */
+  watches?: Watch[];
   sources?: CaliberSource[];
 }
 
@@ -138,4 +172,6 @@ export interface Brand {
    * 省略時顯示以品牌名稱產生的文字標誌。
    */
   logo?: string;
+  /** 標誌圖檔的出處 */
+  logoCredit?: ImageCredit;
 }

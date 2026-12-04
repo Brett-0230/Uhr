@@ -22,6 +22,9 @@ export function loadBrands() {
   return getJson<Brand[]>(`${base}brands/index.json`);
 }
 
+/** public/ 底下的檔案路徑 → 網址（加上 base） */
+export const assetUrl = (path: string) => `${base}${path.replace(/^\//, '')}`;
+
 export const brandLogoUrl = (brand: Brand) => (brand.logo ? `${base}brands/${brand.logo}` : null);
 
 /** 首頁與品牌頁共用：一次載入品牌與機芯清單 */

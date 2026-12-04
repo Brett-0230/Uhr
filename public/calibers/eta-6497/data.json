@@ -304,6 +304,53 @@
       "transparentGroup": "plates"
     }
   ],
+  "watches": [
+    {
+      "brand": "Panerai",
+      "name": "Luminor Marina",
+      "reference": "PAM 111",
+      "note": "Panerai OP XI 機芯：以 Unitas 6497-2（21,600 vph）為基礎大幅改造，換上新的夾板與鵝頸微調。",
+      "image": {
+        "src": "images/watches/panerai-luminor-marina-pam111.jpg",
+        "alt": "Panerai Luminor Marina PAM 111",
+        "credit": {
+          "author": "Daniel Zimmermann",
+          "license": "CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:LUMINOR_(30075754506).jpg",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      },
+      "sources": [
+        {
+          "title": "Monochrome：Unitas 6497 與 Panerai",
+          "url": "https://monochrome-watches.com/unitas-6497-panerai-cimier/"
+        }
+      ]
+    },
+    {
+      "brand": "Panerai",
+      "name": "Luminor Marina（Vendôme 之前）",
+      "reference": "5218-201/A",
+      "note": "1990 年代、Vendôme 集團收購前的型號，使用 6497-1。",
+      "sources": [
+        {
+          "title": "Watchbase：ETA 6497-1",
+          "url": "https://watchbase.com/eta/caliber/6497-1"
+        }
+      ]
+    },
+    {
+      "brand": "Steinhart",
+      "name": "Nav B-Uhr 44 手上鍊",
+      "note": "德式飛行員錶，有 44 mm 與 47 mm 版本。",
+      "sources": [
+        {
+          "title": "Watchbase：ETA 6497-1",
+          "url": "https://watchbase.com/eta/caliber/6497-1"
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "title": "jmogl / ETA-6497_Watch_Movement_Sim（README）",

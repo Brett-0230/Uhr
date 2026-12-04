@@ -22,6 +22,11 @@ export const MODEL_CONFIGS: ModelConfig[] = [
   { id: 'rolex-3135', diameterMm: 28.5, automatic: true, rotationDeg: 95 },
   { id: 'omega-1861', diameterMm: 27.0, rotationDeg: -120 },
   { id: 'miyota-9015', diameterMm: 26.0, automatic: true, rotationDeg: 200 },
+  { id: 'vacheron-2460sc', diameterMm: 26.2, rotationDeg: 65, automatic: true },
+  { id: 'patek-324sc', diameterMm: 27.0, rotationDeg: -75, automatic: true },
+  { id: 'ap-3120', diameterMm: 26.6, rotationDeg: 120, automatic: true },
+  { id: 'jlc-899', diameterMm: 26.0, rotationDeg: -160, automatic: true },
+  { id: 'lange-l121', diameterMm: 30.6, rotationDeg: 25 },
 ];
 
 const only = process.argv[2];

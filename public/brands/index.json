@@ -73,5 +73,75 @@
     "founded": 1959,
     "description": "Citizen 集團旗下的機芯製造商，供應大量石英與機械機芯給各國品牌。",
     "accent": "#8a6d3b"
+  },
+  {
+    "id": "vacheron-constantin",
+    "name": "Vacheron Constantin",
+    "nameZh": "江詩丹頓",
+    "country": "瑞士",
+    "founded": 1755,
+    "description": "創立於日內瓦、至今未曾中斷營運的最古老製錶品牌之一，以高級複雜功能與傳統手工裝飾著稱。",
+    "accent": "#1d3557",
+    "logo": "vacheron-constantin.svg",
+    "logoCredit": {
+      "author": "Vacheron Constantin",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Vacheron_Constantin.svg"
+    }
+  },
+  {
+    "id": "patek-philippe",
+    "name": "Patek Philippe",
+    "nameZh": "百達翡麗",
+    "country": "瑞士",
+    "founded": 1839,
+    "description": "日內瓦的家族經營製錶品牌，以複雜功能與 Calatrava、Nautilus 等經典系列聞名。",
+    "accent": "#0b3d63",
+    "logo": "patek-philippe.png",
+    "logoCredit": {
+      "author": "Patek Philippe SA",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Patek_Philippe_Logo.png"
+    }
+  },
+  {
+    "id": "audemars-piguet",
+    "name": "Audemars Piguet",
+    "nameZh": "愛彼",
+    "country": "瑞士",
+    "founded": 1875,
+    "description": "位於汝拉山谷 Le Brassus 的家族品牌，1972 年推出的 Royal Oak 開創了豪華鋼錶的類型。",
+    "accent": "#3a3a3a",
+    "logo": "audemars-piguet.png",
+    "logoCredit": {
+      "author": "Jeromluther",
+      "license": "CC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Audemars_Piguet_logo_transparent_bg.png",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  {
+    "id": "jaeger-lecoultre",
+    "name": "Jaeger-LeCoultre",
+    "nameZh": "積家",
+    "country": "瑞士",
+    "founded": 1833,
+    "description": "位於汝拉山谷 Le Sentier 的製錶廠，自製機芯數量眾多，代表作有 Reverso 翻轉錶。",
+    "accent": "#5b4636",
+    "logo": "jaeger-lecoultre.png",
+    "logoCredit": {
+      "author": "Jaeger-LeCoultre",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Jaeger-LeCoultre_Logo_(cropped).png"
+    }
+  },
+  {
+    "id": "a-lange-sohne",
+    "name": "A. Lange & Söhne",
+    "nameZh": "朗格",
+    "country": "德國",
+    "founded": 1845,
+    "description": "源自德國薩克森的 Glashütte，1990 年兩德統一後重建，以德式夾板與手工雕花擺輪夾板著稱。",
+    "accent": "#6b5a2e"
   }
 ]

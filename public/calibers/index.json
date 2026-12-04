@@ -68,5 +68,55 @@
     "diameterMm": 26.0,
     "frequencyVph": 28800,
     "summary": "Citizen 旗下 Miyota 的薄型自動上鍊機芯，28,800 vph，常見於中價位與獨立品牌的手錶。"
+  },
+  {
+    "id": "vacheron-2460sc",
+    "brand": "vacheron-constantin",
+    "name": "Vacheron Constantin 2460 SC",
+    "manufacturer": "Vacheron Constantin",
+    "type": "automatic",
+    "diameterMm": 26.2,
+    "frequencyVph": 28800,
+    "summary": "江詩丹頓自製的自動上鍊基礎機芯，中央秒針；2460 系列另有日曆、月相等多種衍生型號。"
+  },
+  {
+    "id": "patek-324sc",
+    "brand": "patek-philippe",
+    "name": "Patek Philippe 324 S C",
+    "manufacturer": "Patek Philippe",
+    "type": "automatic",
+    "diameterMm": 27.0,
+    "frequencyVph": 28800,
+    "summary": "百達翡麗的中央自動盤機芯，帶中央秒針與日期，長年用於 Nautilus 5711、Aquanaut 5167 等型號，2019 年起由 26-330 S C 接替。"
+  },
+  {
+    "id": "ap-3120",
+    "brand": "audemars-piguet",
+    "name": "Audemars Piguet 3120",
+    "manufacturer": "Audemars Piguet",
+    "type": "automatic",
+    "diameterMm": 26.6,
+    "frequencyVph": 21600,
+    "summary": "愛彼 2003 年量產的自製自動上鍊機芯，22K 金自動盤，用於 Royal Oak 15400、15450 等三針日曆款。"
+  },
+  {
+    "id": "jlc-899",
+    "brand": "jaeger-lecoultre",
+    "name": "Jaeger-LeCoultre 899/1",
+    "manufacturer": "Jaeger-LeCoultre",
+    "type": "automatic",
+    "diameterMm": 26.0,
+    "frequencyVph": 28800,
+    "summary": "積家的自製自動上鍊機芯，帶日期，由 889 發展而來，多年來是 Master Control 與 Master Ultra Thin Date 的基礎機芯。"
+  },
+  {
+    "id": "lange-l121",
+    "brand": "a-lange-sohne",
+    "name": "A. Lange & Söhne L121.1",
+    "manufacturer": "A. Lange & Söhne",
+    "type": "manual",
+    "diameterMm": 30.6,
+    "frequencyVph": 21600,
+    "summary": "Lange 1 自 2015 年起使用的手上鍊機芯：雙發條盒、大日期、偏心錶盤、自製游絲，共 368 個零件。"
   }
 ]

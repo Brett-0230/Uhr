@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Brand } from '../types/caliber';
 import { brandLogoUrl } from '../lib/loadCaliber';
 
@@ -7,10 +8,18 @@ import { brandLogoUrl } from '../lib/loadCaliber';
  */
 export function BrandLogo({ brand, size = 'md' }: { brand: Brand; size?: 'md' | 'lg' }) {
   const url = brandLogoUrl(brand);
+  // 橫向很長的文字標誌（寬高比 > 2.5）放寬一點，才不會在圓形裡顯得太小
+  const [wide, setWide] = useState(false);
+  const long = brand.name.length > 10;
   return (
-    <div className={`brand-logo ${size} ${url ? 'has-image' : ''}`} style={{ '--accent': brand.accent ?? '#d4ab5f' } as React.CSSProperties}>
+    <div
+      className={`brand-logo ${size} ${url ? 'has-image' : ''} ${wide ? 'wide' : ''} ${long ? 'long' : ''}`} style={{ '--accent': brand.accent ?? '#d4ab5f' } as React.CSSProperties}>
       {url ? (
-        <img src={url} alt={brand.name} />
+        <img
+          src={url}
+          alt={brand.name}
+          onLoad={(e) => setWide(e.currentTarget.naturalWidth > 2.5 * e.currentTarget.naturalHeight)}
+        />
       ) : (
         <>
           <span className="brand-wordmark">{brand.name}</span>

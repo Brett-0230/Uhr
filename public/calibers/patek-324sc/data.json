@@ -1,0 +1,378 @@
+{
+  "id": "patek-324sc",
+  "brand": "patek-philippe",
+  "specs": {
+    "name": "Patek Philippe 324 S C",
+    "manufacturer": "Patek Philippe",
+    "type": "automatic",
+    "diameterMm": 27.0,
+    "thicknessMm": 3.3,
+    "jewels": 29,
+    "frequencyVph": 28800,
+    "powerReserveH": 35
+  },
+  "specNotes": {
+    "powerReserveH": "原廠說明書：上滿鍊後至少 35 小時；常見標示為 35–45 小時。",
+    "jewels": "原廠 Twenty~4 頁面與說明書為 29 石（後繼的 26-330 S C 為 30 石）。"
+  },
+  "summary": "百達翡麗的中央自動盤機芯，帶中央秒針與日期，長年用於 Nautilus 5711、Aquanaut 5167 等型號，2019 年起由 26-330 S C 接替。",
+  "modelNote": "目前的 3D 模型是程式產生的通用示意模型：零件種類與大小比例供理解結構，輪系位置並非此型號的實際佈局。",
+  "parts": [
+    {
+      "meshName": "main_plate",
+      "nameZh": "主夾板",
+      "nameEn": "Main plate",
+      "description": "機芯的底座，輪系的下方軸承（寶石）都裝在主夾板上，錶盤固定在它的另一面。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance": 5.9
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "barrel",
+      "nameZh": "發條盒",
+      "nameEn": "Mainspring barrel",
+      "description": "內藏發條，是整個機芯的動力來源。自動盤轉動或轉動錶冠都會把發條捲緊；發條釋放時帶動發條盒外圈的齒輪緩慢轉動，把能量送進輪系。",
+      "teeth": {
+        "wheel": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "發條盒齒數"
+      ],
+      "meshesWith": [
+        "center_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          -0.15,
+          1,
+          -0.1
+        ],
+        "distance": 10.3
+      }
+    },
+    {
+      "meshName": "center_wheel",
+      "nameZh": "二輪（中心輪）",
+      "nameEn": "Center wheel",
+      "description": "每小時轉一圈，帶動分針。它的小齒被發條盒帶動，大齒輪再推動三輪。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "barrel",
+      "meshesWith": [
+        "barrel",
+        "third_wheel"
+      ],
+      "motion": {
+        "type": "rotate",
+        "referenceRpm": 0.016666666666666666,
+        "referenceNote": "中心輪帶動分針，依設計每小時 1 轉。"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 3.0
+      }
+    },
+    {
+      "meshName": "third_wheel",
+      "nameZh": "三輪",
+      "nameEn": "Third wheel",
+      "description": "中心輪與四輪之間的過渡輪，負責把轉速再提高。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "center_wheel",
+      "meshesWith": [
+        "center_wheel",
+        "fourth_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          0.1,
+          1,
+          -0.1
+        ],
+        "distance": 7.4
+      }
+    },
+    {
+      "meshName": "fourth_wheel",
+      "nameZh": "四輪（秒輪）",
+      "nameEn": "Fourth wheel",
+      "description": "每分鐘轉一圈，延伸的軸帶動中央秒針。它的大齒輪推動擒縱輪的小齒。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "third_wheel",
+      "meshesWith": [
+        "third_wheel",
+        "escape_wheel"
+      ],
+      "motion": {
+        "type": "rotate",
+        "referenceRpm": 1,
+        "referenceNote": "四輪帶動秒針，依設計每分鐘 1 轉。"
+      },
+      "explode": {
+        "direction": [
+          0.15,
+          1,
+          0
+        ],
+        "distance": 5.2
+      }
+    },
+    {
+      "meshName": "escape_wheel",
+      "nameZh": "擒縱輪",
+      "nameEn": "Escape wheel",
+      "description": "輪系的最後一個齒輪。它被擒縱叉一次放行半個齒距，把連續的轉動變成一跳一跳的前進，同時每次推擒縱叉一下，補充擺輪損失的能量。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。（齒數未知時無法計算轉速，動畫中不轉動。）",
+      "todo": [
+        "擒縱輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "fourth_wheel",
+      "meshesWith": [
+        "fourth_wheel",
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "escape"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 9.6
+      }
+    },
+    {
+      "meshName": "pallet_fork",
+      "nameZh": "擒縱叉",
+      "nameEn": "Pallet fork",
+      "description": "兩端的寶石（進瓦、出瓦）輪流卡住擒縱輪，叉口被擺輪上的衝擊釘撥動。擺輪每經過中心一次，擒縱叉就翻到另一邊，放行擒縱輪半個齒距。",
+      "meshesWith": [
+        "escape_wheel",
+        "balance"
+      ],
+      "motion": {
+        "type": "pallet",
+        "liftDeg": 10
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 11.8
+      }
+    },
+    {
+      "meshName": "balance",
+      "nameZh": "擺輪與游絲",
+      "nameEn": "Balance wheel & hairspring",
+      "description": "機芯的「心臟」。擺輪與游絲組成振盪器，以固定頻率來回擺動，決定走時快慢。此機芯每小時 28,800 次半擺，也就是每秒來回 4 次。",
+      "meshesWith": [
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "balance"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 14.8
+      }
+    },
+    {
+      "meshName": "barrel_bridge",
+      "nameZh": "發條盒夾板",
+      "nameEn": "Barrel bridge",
+      "description": "固定發條盒的上方夾板，上面裝著上鍊用的棘輪。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 19.2
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "train_bridge",
+      "nameZh": "輪系夾板",
+      "nameEn": "Train bridge",
+      "description": "固定二輪、三輪、四輪與擒縱輪上方軸承的夾板。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 17.7
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "pallet_bridge",
+      "nameZh": "擒縱叉夾板",
+      "nameEn": "Pallet bridge",
+      "description": "固定擒縱叉上方軸承的小夾板。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 16.2
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "balance_cock",
+      "nameZh": "擺輪夾板",
+      "nameEn": "Balance cock",
+      "description": "只在一端固定的懸臂夾板，支撐擺輪上方的軸承，通常也裝有調整快慢的機構。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 22.1
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "rotor",
+      "nameZh": "自動盤",
+      "nameEn": "Oscillating weight (rotor)",
+      "description": "半圓形的偏心重錘，手腕擺動時繞中心轉動，透過自動上鍊輪系把發條捲緊。示意模型省略了自動上鍊輪系；運轉動畫中的擺動只是示意，實際由手腕動作帶動。",
+      "motion": {
+        "type": "rotor"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 29.5
+      },
+      "transparentGroup": "rotor"
+    }
+  ],
+  "watches": [
+    {
+      "brand": "Patek Philippe",
+      "name": "Nautilus",
+      "reference": "5711/1A",
+      "note": "2006 年推出時使用 315 S C，約 2007–2019 年改用 324 S C，之後換成 26-330 S C。",
+      "sources": [
+        {
+          "title": "Phillips：Nautilus 5711/1A 拍品說明",
+          "url": "https://phillips.com/detail/patek-philippe/NY080322/156"
+        },
+        {
+          "title": "The 1916 Company：Nautilus 5711",
+          "url": "https://www.the1916company.com/pre-owned/patek-philippe/nautilus/ref-5711/"
+        }
+      ]
+    },
+    {
+      "brand": "Patek Philippe",
+      "name": "Aquanaut",
+      "reference": "5167A-001",
+      "note": "主要生產期使用 324 S C；最早期為 315 S C，現行版本已改用 26-330 S C。",
+      "sources": [
+        {
+          "title": "Watchbase：Aquanaut 5167A-001",
+          "url": "https://watchbase.com/patek-philippe/aquanaut/5167a-001"
+        },
+        {
+          "title": "The 1916 Company：Ref. 5167A",
+          "url": "https://www.the1916company.com/pre-owned/patek-philippe/calatrava/ref-5167A/"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Patek Philippe：324 S C 使用說明書（xbiao 轉載）",
+      "url": "https://productimg.xbiao.com/59/instruction/202211231115199215.pdf",
+      "note": "直徑 27 mm、高 3.30 mm、29 石、至少 35 h。"
+    },
+    {
+      "title": "Patek Philippe：The Twenty~4 Automatic",
+      "url": "https://patek.com/en/company/news/the-twenty4-automatic",
+      "note": "324 S C、29 石、4 Hz（28,800 vph）、百達翡麗印記。"
+    },
+    {
+      "title": "Watch-Wiki：PP 324",
+      "url": "https://www.watch-wiki.net/doku.php?id=pp_324",
+      "note": "直徑 27 mm、厚 3.3 mm。"
+    }
+  ]
+}

@@ -94,7 +94,7 @@ src/
 - `id`：小寫英數，機芯資料用它來指定品牌
 - `accent`：標誌圖塊外圈的顏色
 - `logo`（選填）：放在 `public/brands/` 的圖檔名稱（SVG 或 PNG，建議正方形、透明背景）。沒有提供時，會用品牌名稱自動產生文字標誌
-- `logoCredit`（選填）：標誌的出處，顯示在品牌頁上。目前 ETA、Seiko、Rolex、Omega 的標誌取自 Wikimedia Commons 上標為 Public domain（文字標誌不足以構成著作）的檔案；**商標權仍屬各品牌所有**，本專案只用於辨識品牌。Sellita 與 Miyota 用自動產生的文字標誌
+- `logoCredit`（選填）：標誌的出處，顯示在品牌頁上。目前 ETA、Seiko、Rolex、Omega、Vacheron Constantin、Patek Philippe、Audemars Piguet、Jaeger-LeCoultre 的標誌取自 Wikimedia Commons 上標為 Public domain（文字標誌不足以構成著作）的檔案；**商標權仍屬各品牌所有**，本專案只用於辨識品牌。Sellita、Miyota 與 A. Lange & Söhne 用自動產生的文字標誌
 - 品牌的順序就是首頁顯示的順序
 
 ## 新增一款機芯
@@ -306,6 +306,11 @@ npm run dev
 | Rolex | 3135 | 自動 | 28.5 mm | 28,800 vph |
 | Omega | 1861 | 手上鍊（計時） | 27.0 mm | 21,600 vph |
 | Miyota | 9015 | 自動 | 26.0 mm | 28,800 vph |
+| Vacheron Constantin | 2460 SC | 自動 | 26.2 mm | 28,800 vph |
+| Patek Philippe | 324 S C | 自動 | 27.0 mm | 28,800 vph |
+| Audemars Piguet | 3120 | 自動 | 26.6 mm | 21,600 vph |
+| Jaeger-LeCoultre | 899/1 | 自動 | 26.0 mm | 28,800 vph |
+| A. Lange & Söhne | L121.1 | 手上鍊 | 30.6 mm | 21,600 vph |
 
 規格數字都附有來源（見各 `data.json` 的 `sources`），來源之間不一致的地方記在 `specNotes`。
 

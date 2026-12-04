@@ -7,7 +7,9 @@ export const modelUrl = (id: string) => `${caliberDir(id)}model.glb`;
 export const dracoPath = `${base}draco/`;
 
 async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url);
+  // no-cache：每次都向伺服器確認是否有新版（GitHub Pages 預設快取 10 分鐘），
+  // 避免更新後拿到舊的 index.json 而對不上新版程式
+  const res = await fetch(url, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`無法載入 ${url}（HTTP ${res.status}）`);
   return (await res.json()) as T;
 }

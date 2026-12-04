@@ -6,6 +6,67 @@
     "type": "manual",
     "diameterMm": 36.6,
     "frequencyVph": 18000,
-    "summary": "源自懷錶的大尺寸手上鍊機芯，結構清楚，是學習機芯構造的經典入門。"
+    "summary": "源自懷錶的大尺寸手上鍊機芯，結構清楚，是學習機芯構造的經典入門。",
+    "brand": "eta"
+  },
+  {
+    "id": "eta-2824",
+    "brand": "eta",
+    "name": "ETA 2824-2",
+    "manufacturer": "ETA",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "瑞士最普及的自動上鍊機芯之一：中央秒針、日期窗，被大量品牌採用，也是許多改裝與教學的基準機芯。"
+  },
+  {
+    "id": "sellita-sw200",
+    "brand": "sellita",
+    "name": "Sellita SW200-1",
+    "manufacturer": "Sellita",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "Sellita 推出、外形尺寸與 ETA 2824-2 相容的自動上鍊機芯，是目前瑞士錶最常見的替代選擇之一。"
+  },
+  {
+    "id": "seiko-nh35",
+    "brand": "seiko",
+    "name": "Seiko NH35A",
+    "manufacturer": "Seiko（SII／TMI）",
+    "type": "automatic",
+    "diameterMm": 27.4,
+    "frequencyVph": 21600,
+    "summary": "精工旗下供應給外部品牌的自動上鍊機芯，可手上鍊、可停秒，與精工自家的 4R35 規格相同，是平價機械錶最常見的機芯之一。"
+  },
+  {
+    "id": "rolex-3135",
+    "brand": "rolex",
+    "name": "Rolex 3135",
+    "manufacturer": "Rolex",
+    "type": "automatic",
+    "diameterMm": 28.5,
+    "frequencyVph": 28800,
+    "summary": "勞力士 1988 年推出的自動上鍊機芯，長期用於 Submariner Date、Datejust 等型號，以耐用著稱；多數型號已由 3235 接替。"
+  },
+  {
+    "id": "omega-1861",
+    "brand": "omega",
+    "name": "Omega 1861",
+    "manufacturer": "Omega",
+    "type": "manual",
+    "diameterMm": 27.0,
+    "frequencyVph": 21600,
+    "summary": "Speedmaster Professional（登月錶）使用的手上鍊計時機芯，源自 Lemania 架構，1996 年由 861 改良而來。"
+  },
+  {
+    "id": "miyota-9015",
+    "brand": "miyota",
+    "name": "Miyota 9015",
+    "manufacturer": "Miyota（Citizen）",
+    "type": "automatic",
+    "diameterMm": 26.0,
+    "frequencyVph": 28800,
+    "summary": "Citizen 旗下 Miyota 的薄型自動上鍊機芯，28,800 vph，常見於中價位與獨立品牌的手錶。"
   }
 ]

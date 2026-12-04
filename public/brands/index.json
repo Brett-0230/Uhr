@@ -1,0 +1,53 @@
+[
+  {
+    "id": "eta",
+    "name": "ETA",
+    "country": "瑞士",
+    "description": "Swatch 集團旗下的機芯製造商，供應大量瑞士品牌使用的通用機芯；旗下也包含源自 Unitas 的懷錶機芯系列。",
+    "accent": "#c8102e"
+  },
+  {
+    "id": "sellita",
+    "name": "Sellita",
+    "country": "瑞士",
+    "founded": 1950,
+    "description": "瑞士獨立機芯製造商，以與 ETA 規格相容的通用機芯聞名，是許多瑞士品牌的主要機芯來源。",
+    "accent": "#1d5fa8"
+  },
+  {
+    "id": "seiko",
+    "name": "Seiko",
+    "nameZh": "精工",
+    "country": "日本",
+    "founded": 1881,
+    "description": "日本鐘錶集團，從機芯、游絲到外殼都能自製；NH 系列機芯也供應給許多外部品牌。",
+    "accent": "#2b3a67"
+  },
+  {
+    "id": "rolex",
+    "name": "Rolex",
+    "nameZh": "勞力士",
+    "country": "瑞士",
+    "founded": 1905,
+    "description": "自製機芯的瑞士品牌，以堅固耐用、穩定精準的自動上鍊機芯著稱。",
+    "accent": "#0b6e4f"
+  },
+  {
+    "id": "omega",
+    "name": "Omega",
+    "nameZh": "歐米茄",
+    "country": "瑞士",
+    "founded": 1848,
+    "description": "瑞士品牌，Speedmaster 計時錶曾隨阿波羅任務登月，近年以同軸擒縱機芯為主力。",
+    "accent": "#a6192e"
+  },
+  {
+    "id": "miyota",
+    "name": "Miyota",
+    "nameZh": "西鐵城 Miyota",
+    "country": "日本",
+    "founded": 1959,
+    "description": "Citizen 集團旗下的機芯製造商，供應大量石英與機械機芯給各國品牌。",
+    "accent": "#8a6d3b"
+  }
+]

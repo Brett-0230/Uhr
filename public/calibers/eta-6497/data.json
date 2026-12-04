@@ -1,5 +1,6 @@
 {
   "id": "eta-6497",
+  "brand": "eta",
   "specs": {
     "name": "Unitas 6497-1",
     "manufacturer": "ETA",
@@ -10,6 +11,9 @@
     "frequencyVph": 18000,
     "powerReserveH": 46
   },
+  "specNotes": {
+    "powerReserveH": "6497-1 常見的規格數字，尚未附出處。"
+  },
   "summary": "源自懷錶的大尺寸手上鍊機芯，結構清楚、零件大，是學習機芯構造最常見的入門教材。6497 為 Lépine 佈局（小秒針在錶盤 9 點位置）。",
   "modelNote": "目前的 3D 模型是程式產生的簡化示意模型，零件位置與大小僅供理解結構，並非精確尺寸。",
   "parts": [
@@ -18,8 +22,17 @@
       "nameZh": "主夾板",
       "nameEn": "Main plate",
       "description": "機芯的底座，所有輪系的下方軸承（寶石）都裝在主夾板上，錶盤也固定在它的另一面。",
-      "motion": { "type": "static" },
-      "explode": { "direction": [0, -1, 0], "distance": 8 },
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance": 8
+      },
       "transparentGroup": "plates"
     },
     {
@@ -27,98 +40,213 @@
       "nameZh": "發條盒",
       "nameEn": "Mainspring barrel",
       "description": "內藏發條（主彈簧），是整個機芯的動力來源。上鍊時發條被捲緊，釋放時帶動發條盒外圈的齒輪緩慢轉動，把能量送進輪系。",
-      "teeth": { "wheel": null },
+      "teeth": {
+        "wheel": null
+      },
       "teethNote": "TODO：發條盒齒數尚未找到可靠出處。",
-      "todo": ["發條盒齒數"],
-      "meshesWith": ["center_wheel"],
-      "motion": { "type": "rotate" },
-      "explode": { "direction": [-0.15, 1, -0.1], "distance": 14 }
+      "todo": [
+        "發條盒齒數"
+      ],
+      "meshesWith": [
+        "center_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          -0.15,
+          1,
+          -0.1
+        ],
+        "distance": 14
+      }
     },
     {
       "meshName": "center_wheel",
       "nameZh": "二輪（中心輪）",
       "nameEn": "Center wheel",
       "description": "位於機芯中心，每小時轉一圈，延伸出的軸帶動分針。它的小齒被發條盒帶動，大齒輪再推動三輪。",
-      "teeth": { "wheel": 80, "pinion": null },
+      "teeth": {
+        "wheel": 80,
+        "pinion": null
+      },
       "teethNote": "大齒輪 80 齒出自 horology-student.org 的 6497 輪系表（原頁面無法直接存取，經搜尋摘要取得，待查證）。小齒齒數 TODO。",
-      "todo": ["小齒齒數", "查證 80 齒"],
+      "todo": [
+        "小齒齒數",
+        "查證 80 齒"
+      ],
       "drivenBy": "barrel",
-      "meshesWith": ["barrel", "third_wheel"],
+      "meshesWith": [
+        "barrel",
+        "third_wheel"
+      ],
       "motion": {
         "type": "rotate",
         "referenceRpm": 0.016666666666666666,
         "referenceNote": "中心輪帶動分針，依設計每小時 1 轉。"
       },
-      "explode": { "direction": [0, 1, 0], "distance": 4 }
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 4
+      }
     },
     {
       "meshName": "third_wheel",
       "nameZh": "三輪",
       "nameEn": "Third wheel",
       "description": "中心輪與四輪之間的過渡輪，負責把轉速再提高。在 6497 上每 7.5 分鐘轉一圈。",
-      "teeth": { "wheel": 60, "pinion": 10 },
+      "teeth": {
+        "wheel": 60,
+        "pinion": 10
+      },
       "teethNote": "大齒輪 60 齒、小齒 10 齒出自 horology-student.org 的 6497 輪系表（經搜尋摘要取得，待查證）。比例（中心輪 80/10 × 三輪 60/8 = 60）與「三輪 7.5 分鐘一轉」的記載一致。",
-      "todo": ["查證齒數"],
+      "todo": [
+        "查證齒數"
+      ],
       "drivenBy": "center_wheel",
-      "meshesWith": ["center_wheel", "fourth_wheel"],
-      "motion": { "type": "rotate" },
-      "explode": { "direction": [0.1, 1, -0.1], "distance": 10 }
+      "meshesWith": [
+        "center_wheel",
+        "fourth_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          0.1,
+          1,
+          -0.1
+        ],
+        "distance": 10
+      }
     },
     {
       "meshName": "fourth_wheel",
       "nameZh": "四輪（秒輪）",
       "nameEn": "Fourth wheel",
       "description": "每分鐘轉一圈，在 6497 上直接帶動錶盤 9 點位置的小秒針。它的大齒輪推動擒縱輪的小齒。",
-      "teeth": { "wheel": null, "pinion": 8 },
+      "teeth": {
+        "wheel": null,
+        "pinion": 8
+      },
       "teethNote": "小齒 8 齒出自 horology-student.org（待查證）。該來源列出的四輪 120 齒對應 21,600 vph 的 6497-2；18,000 vph 版本的四輪齒數與擒縱輪小齒齒數不同，TODO。",
-      "todo": ["18,000 vph 版本的四輪齒數", "查證小齒齒數"],
+      "todo": [
+        "18,000 vph 版本的四輪齒數",
+        "查證小齒齒數"
+      ],
       "drivenBy": "third_wheel",
-      "meshesWith": ["third_wheel", "escape_wheel"],
+      "meshesWith": [
+        "third_wheel",
+        "escape_wheel"
+      ],
       "motion": {
         "type": "rotate",
         "referenceRpm": 1,
         "referenceNote": "四輪帶動小秒針，依設計每分鐘 1 轉。"
       },
-      "explode": { "direction": [0.15, 1, 0], "distance": 7 }
+      "explode": {
+        "direction": [
+          0.15,
+          1,
+          0
+        ],
+        "distance": 7
+      }
     },
     {
       "meshName": "escape_wheel",
       "nameZh": "擒縱輪",
       "nameEn": "Escape wheel",
       "description": "輪系的最後一個齒輪。它被擒縱叉一次放行半個齒距，把輪系連續的轉動變成一跳一跳的前進，同時每次都推擒縱叉一下，補充擺輪損失的能量。",
-      "teeth": { "wheel": 15, "pinion": null },
+      "teeth": {
+        "wheel": 15,
+        "pinion": null
+      },
       "teethNote": "15 齒為瑞士槓桿式擒縱的標準，jmogl/ETA-6497_Watch_Movement_Sim 亦記載為 15 齒。小齒齒數 TODO。",
-      "todo": ["小齒齒數"],
+      "todo": [
+        "小齒齒數"
+      ],
       "drivenBy": "fourth_wheel",
-      "meshesWith": ["fourth_wheel", "pallet_fork"],
-      "motion": { "type": "escape" },
-      "explode": { "direction": [0, 1, 0], "distance": 13 }
+      "meshesWith": [
+        "fourth_wheel",
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "escape"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 13
+      }
     },
     {
       "meshName": "pallet_fork",
       "nameZh": "擒縱叉",
       "nameEn": "Pallet fork",
       "description": "像一個蹺蹺板：兩端的寶石（進瓦、出瓦）輪流卡住擒縱輪，叉口則被擺輪上的圓盤釘撥動。擺輪每經過中心一次，擒縱叉就翻到另一邊，放行擒縱輪半個齒距。",
-      "meshesWith": ["escape_wheel", "balance"],
-      "motion": { "type": "pallet", "liftDeg": 10 },
-      "explode": { "direction": [0, 1, 0], "distance": 16 }
+      "meshesWith": [
+        "escape_wheel",
+        "balance"
+      ],
+      "motion": {
+        "type": "pallet",
+        "liftDeg": 10
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 16
+      }
     },
     {
       "meshName": "balance",
       "nameZh": "擺輪與游絲",
       "nameEn": "Balance wheel & hairspring",
       "description": "機芯的「心臟」。擺輪與游絲組成振盪器，以固定頻率來回擺動，決定了整支錶走得快或慢。6497 每小時 18,000 次半擺，也就是每秒來回 2.5 次。",
-      "meshesWith": ["pallet_fork"],
-      "motion": { "type": "balance", "amplitudeDeg": 270 },
-      "explode": { "direction": [0, 1, 0], "distance": 20 }
+      "meshesWith": [
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "balance",
+        "amplitudeDeg": 270
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 20
+      }
     },
     {
       "meshName": "barrel_bridge",
       "nameZh": "發條盒夾板",
       "nameEn": "Barrel bridge",
       "description": "固定發條盒的上方夾板，上面通常也裝著上鍊用的棘輪（大鋼輪）。",
-      "motion": { "type": "static" },
-      "explode": { "direction": [0, 1, 0], "distance": 26 },
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 26
+      },
       "transparentGroup": "plates"
     },
     {
@@ -126,8 +254,17 @@
       "nameZh": "輪系夾板",
       "nameEn": "Train bridge",
       "description": "固定二輪、三輪、四輪與擒縱輪上方軸承的夾板。",
-      "motion": { "type": "static" },
-      "explode": { "direction": [0, 1, 0], "distance": 24 },
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 24
+      },
       "transparentGroup": "plates"
     },
     {
@@ -135,8 +272,17 @@
       "nameZh": "擒縱叉夾板",
       "nameEn": "Pallet bridge",
       "description": "固定擒縱叉上方軸承的小夾板。",
-      "motion": { "type": "static" },
-      "explode": { "direction": [0, 1, 0], "distance": 22 },
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 22
+      },
       "transparentGroup": "plates"
     },
     {
@@ -144,8 +290,17 @@
       "nameZh": "擺輪夾板",
       "nameEn": "Balance cock",
       "description": "只在一端固定的懸臂夾板，支撐擺輪上方的軸承，上面也有快慢針可以微調游絲有效長度。",
-      "motion": { "type": "static" },
-      "explode": { "direction": [0, 1, 0], "distance": 30 },
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 30
+      },
       "transparentGroup": "plates"
     }
   ],

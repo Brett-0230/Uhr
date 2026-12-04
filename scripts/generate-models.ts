@@ -1,0 +1,34 @@
+/**
+ * 依 data.json 產生示意模型 model.glb。
+ *
+ *   npm run generate:models            # 全部
+ *   npm run generate:models eta-2824   # 只產生一款
+ *
+ * 只有列在 MODEL_CONFIGS 的機芯會被產生；換成真實模型後，把該機芯從清單移除，
+ * 就不會再被覆蓋。
+ */
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildCaliberModel, type ModelConfig } from './caliber-model';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../public/calibers');
+
+export const MODEL_CONFIGS: ModelConfig[] = [
+  { id: 'eta-6497', diameterMm: 36.6 },
+  { id: 'eta-2824', diameterMm: 25.6, automatic: true, rotationDeg: 40 },
+  { id: 'sellita-sw200', diameterMm: 25.6, automatic: true, rotationDeg: -35 },
+  { id: 'seiko-nh35', diameterMm: 27.4, automatic: true, rotationDeg: 150 },
+  { id: 'rolex-3135', diameterMm: 28.5, automatic: true, rotationDeg: 95 },
+  { id: 'omega-1861', diameterMm: 27.0, rotationDeg: -120 },
+  { id: 'miyota-9015', diameterMm: 26.0, automatic: true, rotationDeg: 200 },
+];
+
+const only = process.argv[2];
+for (const cfg of MODEL_CONFIGS) {
+  if (only && cfg.id !== only) continue;
+  console.log(`\n■ ${cfg.id}`);
+  const dir = resolve(root, cfg.id);
+  const data = JSON.parse(readFileSync(resolve(dir, 'data.json'), 'utf8'));
+  await buildCaliberModel(cfg, data, resolve(dir, 'model.glb'));
+}

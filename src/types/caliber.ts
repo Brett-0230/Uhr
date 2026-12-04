@@ -26,9 +26,10 @@ export interface CaliberSpecs {
  * - escape：擒縱輪，轉速由擺頻與齒數決定，動畫為一跳一跳
  * - pallet：擒縱叉，左右擺動
  * - balance：擺輪，正弦擺動
+ * - rotor：自動盤，運轉時做示意性的擺動（實際由手腕動作帶動，無法計算）
  * - static：不動（夾板等）
  */
-export type MotionType = 'rotate' | 'escape' | 'pallet' | 'balance' | 'static';
+export type MotionType = 'rotate' | 'escape' | 'pallet' | 'balance' | 'rotor' | 'static';
 
 export interface PartMotion {
   type: MotionType;
@@ -41,7 +42,7 @@ export interface PartMotion {
   referenceRpm?: number;
   /** referenceRpm 的依據說明 */
   referenceNote?: string;
-  /** 擺輪振幅（度，單邊），預設 270 */
+  /** 擺輪振幅（度，單邊）。省略時動畫使用典型值 270，介面不顯示 */
   amplitudeDeg?: number;
   /** 擒縱叉擺動角（度，單邊），預設 10 */
   liftDeg?: number;
@@ -90,7 +91,11 @@ export interface CaliberSource {
 
 export interface CaliberData {
   id: string;
+  /** 品牌 id（public/brands/index.json） */
+  brand: string;
   specs: CaliberSpecs;
+  /** 規格的補充說明，key 為 specs 的欄位名稱，例如 { "powerReserveH": "最少 38 小時" } */
+  specNotes?: Partial<Record<keyof CaliberSpecs, string>>;
   summary?: string;
   /** 若為示意模型，在介面上顯示提醒 */
   modelNote?: string;
@@ -106,10 +111,31 @@ export interface CaliberData {
 /** public/calibers/index.json 的項目 */
 export interface CaliberIndexEntry {
   id: string;
+  /** 品牌 id */
+  brand: string;
   name: string;
   manufacturer: string;
   type: MovementType;
   diameterMm: number;
   frequencyVph: number;
   summary?: string;
+}
+
+/** public/brands/index.json 的項目 */
+export interface Brand {
+  id: string;
+  /** 品牌名稱（原文） */
+  name: string;
+  /** 中文名稱（選填） */
+  nameZh?: string;
+  country?: string;
+  founded?: number;
+  description?: string;
+  /** 品牌色，用於自動產生的標誌圖塊 */
+  accent?: string;
+  /**
+   * 標誌圖檔（選填），相對於 public/brands/，例如 "rolex.svg"。
+   * 省略時顯示以品牌名稱產生的文字標誌。
+   */
+  logo?: string;
 }

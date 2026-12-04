@@ -5,7 +5,7 @@
  *   npm run validate eta-6497   # 只檢查一款
  *
  * 檢查項目：
- * - index.json 列出的每個 id 都有 data.json 與 model.glb
+ * - index.json 列出的每個 id 都有 data.json 與 model.glb，且 brand 存在於 brands/index.json
  * - data.json 的每個 meshName 都存在於 glb 的 node 名稱中
  * - drivenBy / meshesWith 指向存在的零件
  * - 列出 glb 中沒有被 data.json 描述的頂層 node（提醒用）
@@ -16,10 +16,12 @@ import draco3d from 'draco3dgltf';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { CaliberData, CaliberIndexEntry } from '../src/types/caliber';
+import type { Brand, CaliberData, CaliberIndexEntry } from '../src/types/caliber';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../public/calibers');
 const index: CaliberIndexEntry[] = JSON.parse(readFileSync(resolve(root, 'index.json'), 'utf8'));
+const brands: Brand[] = JSON.parse(readFileSync(resolve(root, '../brands/index.json'), 'utf8'));
+const brandIds = new Set(brands.map((b) => b.id));
 const only = process.argv[2];
 
 /** 與 three.js GLTFLoader 相同的名稱處理（空白→底線、去掉 []:./ 等保留字元） */
@@ -46,6 +48,8 @@ for (const entry of index) {
 
   const data: CaliberData = JSON.parse(readFileSync(dataPath, 'utf8'));
   if (data.id !== entry.id) err(`data.json 的 id（${data.id}）與資料夾名稱不同`);
+  if (!brandIds.has(entry.brand)) err(`index.json 的 brand「${entry.brand}」不在 brands/index.json 裡`);
+  if (data.brand !== entry.brand) err(`data.json 的 brand（${data.brand}）與 index.json（${entry.brand}）不同`);
 
   const doc = await io.read(glbPath);
   const nodeNames = new Set(doc.getRoot().listNodes().map((n) => sanitize(n.getName())));
@@ -70,6 +74,13 @@ for (const entry of index) {
   const todos = data.parts.flatMap((p) => (p.todo ?? []).map((t) => `${p.meshName}: ${t}`));
   if (todos.length) console.log(`  TODO（${todos.length}）：\n    - ${todos.join('\n    - ')}`);
   console.log(`  ${data.parts.length} 個零件、glb 共 ${nodeNames.size} 個 node`);
+}
+
+for (const b of brands) {
+  if (b.logo && !existsSync(resolve(root, '../brands', b.logo))) {
+    errors++;
+    console.error(`  ✘ 品牌 ${b.id} 的 logo 檔案不存在：public/brands/${b.logo}`);
+  }
 }
 
 if (errors) {

@@ -1,7 +1,8 @@
 /**
- * 產生簡化的 Unitas 6497 示意機芯 → public/calibers/eta-6497/model.glb
+ * 產生簡化的示意機芯 model.glb（由 scripts/generate-models.ts 呼叫）
  *
- *   npm run generate:6497
+ *   npm run generate:models            # 全部
+ *   npm run generate:models eta-2824   # 只產生一款
  *
  * 約定（與 README 的命名規則相同）：
  * - 單位 mm，Y 軸朝上；錶盤在 -Y 側，觀看機芯背面（夾板面）時從 +Y 往下看
@@ -17,9 +18,8 @@ import { Document, NodeIO, type Material, type Node } from '@gltf-transform/core
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { draco, weld } from '@gltf-transform/functions';
 import draco3d from 'draco3dgltf';
-import { mkdirSync, readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
 import {
   addCircleHole,
   cylinderY,
@@ -31,27 +31,48 @@ import {
   ringY,
 } from './gear-geometry';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const OUT = resolve(__dirname, '../public/calibers/eta-6497/model.glb');
-const DATA = resolve(__dirname, '../public/calibers/eta-6497/data.json');
+export interface ModelConfig {
+  /** 機芯 id（= 資料夾名稱） */
+  id: string;
+  /** 機芯直徑 mm：示意佈局以 36.6 mm 設計，會等比例縮放到這個直徑 */
+  diameterMm: number;
+  /** 整個佈局繞 Y 軸旋轉的角度，讓不同型號看起來不一樣 */
+  rotationDeg?: number;
+  /** 自動上鍊：加上自動盤（rotor） */
+  automatic?: boolean;
+}
 
+interface PartData {
+  meshName: string;
+  teeth?: { wheel?: number | null; pinion?: number | null };
+}
+
+export async function buildCaliberModel(cfg: ModelConfig, data: { parts: PartData[] }, outPath: string) {
 // ---------------------------------------------------------------------------
 // 齒數：已查證的值從 data.json 讀；未知的用視覺佔位值
 // ---------------------------------------------------------------------------
-const data = JSON.parse(readFileSync(DATA, 'utf8'));
-const teethOf = (name: string) => data.parts.find((p: { meshName: string }) => p.meshName === name)?.teeth ?? {};
-const VISUAL_PLACEHOLDER = { barrelWheel: 72, centerPinion: 10, fourthWheel: 80, escapePinion: 8 };
+const teethOf = (name: string) => data.parts.find((p) => p.meshName === name)?.teeth ?? {};
+const VISUAL_PLACEHOLDER = {
+  barrelWheel: 72, centerWheel: 80, centerPinion: 10, thirdWheel: 60, thirdPinion: 10,
+  fourthWheel: 80, fourthPinion: 8, escapeWheel: 15, escapePinion: 8,
+};
 const T = {
   barrelWheel: teethOf('barrel').wheel ?? VISUAL_PLACEHOLDER.barrelWheel,
-  centerWheel: teethOf('center_wheel').wheel ?? 80,
+  centerWheel: teethOf('center_wheel').wheel ?? VISUAL_PLACEHOLDER.centerWheel,
   centerPinion: teethOf('center_wheel').pinion ?? VISUAL_PLACEHOLDER.centerPinion,
-  thirdWheel: teethOf('third_wheel').wheel ?? 60,
-  thirdPinion: teethOf('third_wheel').pinion ?? 10,
+  thirdWheel: teethOf('third_wheel').wheel ?? VISUAL_PLACEHOLDER.thirdWheel,
+  thirdPinion: teethOf('third_wheel').pinion ?? VISUAL_PLACEHOLDER.thirdPinion,
   fourthWheel: teethOf('fourth_wheel').wheel ?? VISUAL_PLACEHOLDER.fourthWheel,
-  fourthPinion: teethOf('fourth_wheel').pinion ?? 8,
-  escapeWheel: teethOf('escape_wheel').wheel ?? 15,
+  fourthPinion: teethOf('fourth_wheel').pinion ?? VISUAL_PLACEHOLDER.fourthPinion,
+  escapeWheel: teethOf('escape_wheel').wheel ?? VISUAL_PLACEHOLDER.escapeWheel,
   escapePinion: teethOf('escape_wheel').pinion ?? VISUAL_PLACEHOLDER.escapePinion,
 };
+
+// 佈局以 36.6 mm 設計，最後整體縮放（XZ）並旋轉到目標直徑
+const BASE_DIAMETER = 36.6;
+const XF = new THREE.Matrix4()
+  .makeRotationY(((cfg.rotationDeg ?? 0) * Math.PI) / 180)
+  .multiply(new THREE.Matrix4().makeScale(cfg.diameterMm / BASE_DIAMETER, 1, cfg.diameterMm / BASE_DIAMETER));
 
 // ---------------------------------------------------------------------------
 // 佈局（XZ 平面，從 +Y 俯視）：依咬合中心距一路排下去
@@ -63,7 +84,7 @@ const polar = (from: V2, deg: number, d: number): V2 => ({
 });
 const dist = (a: V2, b: V2) => Math.hypot(a.x - b.x, a.z - b.z);
 
-const RADIUS = 36.6 / 2;
+const RADIUS = BASE_DIAMETER / 2;
 
 // 各咬合的模數（mm），讓中心距 = 模數 ×（齒數和）/ 2
 const m0 = 0.234; // 發條盒 → 中心輪小齒
@@ -136,6 +157,7 @@ function toPrimitiveGeometry(geoms: THREE.BufferGeometry[]) {
 /** 在 parent 底下加一個 mesh 子 node */
 function addMesh(parent: Node, name: string, material: Material, geoms: THREE.BufferGeometry[]) {
   const g = toPrimitiveGeometry(geoms);
+  g.applyMatrix4(XF);
   const pos = doc
     .createAccessor(`${name}_pos`)
     .setType('VEC3')
@@ -155,7 +177,8 @@ function addMesh(parent: Node, name: string, material: Material, geoms: THREE.Bu
 
 /** 建立零件 node（原點在軸心） */
 function part(name: string, at: V2 = { x: 0, z: 0 }) {
-  const n = doc.createNode(name).setTranslation([at.x, 0, at.z]);
+  const p = new THREE.Vector3(at.x, 0, at.z).applyMatrix4(XF);
+  const n = doc.createNode(name).setTranslation([p.x, 0, p.z]);
   scene.addChild(n);
   return n;
 }
@@ -367,6 +390,24 @@ const jewelAt = (pts: V2[]) =>
   addMesh(n, 'balance_cock_jewels', M.ruby, jewelAt([Bal]));
 }
 
+// ---- 自動盤 ----
+if (cfg.automatic) {
+  const n = part('rotor', C);
+  const rOut = RADIUS - 0.5;
+  const sector = new THREE.Shape();
+  sector.moveTo(0, 0);
+  sector.absarc(0, 0, rOut, Math.PI * 0.05, Math.PI * 0.95, false);
+  sector.lineTo(0, 0);
+  const plateY = Y.bridge + Y.bridgeH + 0.5;
+  // 外緣加厚的重錘
+  const rim = new THREE.Shape();
+  rim.absarc(0, 0, rOut, Math.PI * 0.05, Math.PI * 0.95, false);
+  rim.absarc(0, 0, rOut - 2.4, Math.PI * 0.95, Math.PI * 0.05, true);
+  addMesh(n, 'rotor_plate', M.plate, [extrudeY(sector, plateY, 0.35, 64)]);
+  addMesh(n, 'rotor_weight', M.gilt, [extrudeY(rim, plateY - 0.25, 0.85, 64)]);
+  addMesh(n, 'rotor_bearing', M.steel, [cylinderY(1.8, plateY - 0.3, 0.75, 48), cylinderY(0.6, plateY + 0.4, 0.15, 24)]);
+}
+
 // ---------------------------------------------------------------------------
 // 檢查與輸出
 // ---------------------------------------------------------------------------
@@ -383,11 +424,12 @@ for (const [k, r] of outer) {
   if (r > RADIUS) console.warn(`⚠ ${k} 超出機芯外徑：${r.toFixed(2)} > ${RADIUS}`);
 }
 
-mkdirSync(dirname(OUT), { recursive: true });
+mkdirSync(dirname(outPath), { recursive: true });
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
   'draco3d.decoder': await draco3d.createDecoderModule(),
   'draco3d.encoder': await draco3d.createEncoderModule(),
 });
 await doc.transform(weld(), draco({ quantizePosition: 16 }));
-await io.write(OUT, doc);
-console.log(`✔ 已輸出 ${OUT}`);
+await io.write(outPath, doc);
+console.log(`✔ 已輸出 ${outPath}`);
+}

@@ -1,9 +1,9 @@
 # 機芯資料庫：互動式 3D 手錶機芯
 
-照機芯型號瀏覽，在瀏覽器裡用互動 3D 看懂機芯結構：旋轉、拆解（爆炸圖）、點選零件看說明，並依真實齒數比與擺頻播放運轉動畫。
+先選品牌、再選機芯型號，在瀏覽器裡用互動 3D 看懂機芯結構：旋轉、拆解（爆炸圖）、點選零件看說明，並依真實齒數比與擺頻播放運轉動畫。
 
 - 純前端（Vite + React + TypeScript + React Three Fiber），可部署到 GitHub Pages 或 Vercel
-- 每款機芯 = 一個資料夾（`model.glb` + `data.json`），新增機芯不必改程式
+- 每款機芯 = 一個資料夾（`model.glb` + `data.json`），新增品牌與機芯都不必改程式
 - 模型支援 Draco 壓縮
 
 ## 快速開始
@@ -21,12 +21,13 @@ npm run dev          # http://localhost:5173
 | `npm run preview` | 本地預覽建置結果 |
 | `npm test` | 轉速計算的單元測試 |
 | `npm run validate` | 檢查每款機芯的 `data.json` 與 `model.glb` 是否對得上 |
-| `npm run generate:6497` | 重新產生 6497 示意模型 |
+| `npm run generate:models [id]` | 重新產生示意模型（全部，或指定一款） |
 | `npm run copy-draco` | 把 Draco 解碼器複製到 `public/draco/`（已附在 repo 中，升級 three.js 後再執行即可） |
 
 ## 功能
 
-- **首頁**：機芯清單，可依廠商、類型（手上鍊／自動上鍊）篩選與搜尋，篩選條件會記在網址上
+- **首頁**：品牌列表（標誌圖塊），也可以直接搜尋品牌或機芯型號
+- **品牌頁**：品牌介紹與旗下機芯，可依類型（手上鍊／自動上鍊）篩選
 - **機芯頁**
   - 3D 檢視器：拖曳旋轉、滾輪或雙指縮放、右鍵或雙指平移
   - 爆炸圖滑桿 0–100%，零件沿 `data.json` 設定的方向平滑分開
@@ -40,14 +41,17 @@ npm run dev          # http://localhost:5173
 
 ```
 public/
+  brands/
+    index.json              # 品牌清單（名稱、國家、創立年、介紹、品牌色、標誌圖檔）
   calibers/
-    index.json              # 首頁清單
+    index.json              # 機芯清單（每筆有 brand 欄位）
     eta-6497/
       model.glb             # 3D 模型（Draco 壓縮）
       data.json             # 規格、零件、齒數、爆炸方向
   draco/                    # Draco 解碼器（本地提供，不依賴 CDN）
 scripts/
-  generate-6497.ts          # 用程式產生 6497 示意模型
+  generate-models.ts        # 示意模型清單（直徑、佈局旋轉、是否自動上鍊）
+  caliber-model.ts          # 通用示意機芯產生器
   gear-geometry.ts          # 齒輪、圓柱、夾板等簡化幾何
   validate-calibers.ts      # 檢查 data.json ↔ model.glb
   copy-draco.ts
@@ -59,10 +63,33 @@ src/
   store/viewerStore.ts      # 選取、爆炸程度、透明、運轉等共用狀態（zustand）
   components/viewer/        # CaliberViewer（Canvas、燈光、相機）、CaliberModel（爆炸、運轉、高亮、點選）
   components/panel/         # 側邊欄／底部抽屜、控制列、零件清單與說明、規格表
-  pages/                    # HomePage、CaliberPage
+  components/BrandLogo.tsx  # 品牌標誌（有圖檔用圖檔，否則產生文字標誌）
+  pages/                    # HomePage（品牌）、BrandPage（機芯）、CaliberPage（3D）
 ```
 
 ---
+
+## 新增一個品牌
+
+在 `public/brands/index.json` 加一筆：
+
+```json
+{
+  "id": "longines",
+  "name": "Longines",
+  "nameZh": "浪琴",
+  "country": "瑞士",
+  "founded": 1832,
+  "description": "一段簡介",
+  "accent": "#1f4e79",
+  "logo": "longines.svg"
+}
+```
+
+- `id`：小寫英數，機芯資料用它來指定品牌
+- `accent`：標誌圖塊外圈的顏色
+- `logo`（選填）：放在 `public/brands/` 的圖檔名稱（SVG 或 PNG，建議正方形、透明背景）。沒有提供時，會用品牌名稱自動產生文字標誌。網站預設**不附任何官方商標**；如果要放品牌的官方標誌，請自行確認使用權限
+- 品牌的順序就是首頁顯示的順序
 
 ## 新增一款機芯
 
@@ -73,6 +100,7 @@ src/
    ```json
    {
      "id": "eta-2824",
+     "brand": "eta",
      "name": "ETA 2824-2",
      "manufacturer": "ETA",
      "type": "automatic",
@@ -81,8 +109,10 @@ src/
      "summary": "一句話簡介"
    }
    ```
-5. 執行 `npm run validate`，確認每個 `meshName` 都找得到、沒有錯誤
+5. 執行 `npm run validate`，確認每個 `meshName` 都找得到、品牌存在、沒有錯誤
 6. `npm run dev` 打開 `/#/caliber/eta-2824` 檢查
+
+還沒有真實模型時，可以先用示意模型：在 `scripts/generate-models.ts` 的 `MODEL_CONFIGS` 加一筆 `{ id, diameterMm, automatic, rotationDeg }`，再執行 `npm run generate:models <id>`。示意模型會讀 `data.json` 裡已知的齒數；換成真實模型後，記得把它從 `MODEL_CONFIGS` 移除，避免被覆蓋。
 
 ### data.json 欄位
 
@@ -91,6 +121,7 @@ src/
 ```jsonc
 {
   "id": "eta-6497",                      // 必須與資料夾名稱相同
+  "brand": "eta",                        // 品牌 id，需與 index.json 相同
   "specs": {
     "name": "Unitas 6497-1",
     "manufacturer": "ETA",
@@ -101,6 +132,7 @@ src/
     "frequencyVph": 18000,               // 每小時半擺數
     "powerReserveH": 46
   },
+  "specNotes": { "powerReserveH": "…" },  // 選填：規格的補充說明（來源不一致等）
   "summary": "…",
   "modelNote": "…",                      // 選填：示意模型等提醒
   "modelScale": 1,                       // 選填：模型單位 → mm 的倍率（模型用公尺就填 1000）
@@ -116,7 +148,7 @@ src/
       "drivenBy": "center_wheel",        // 這個零件的「小齒」被哪個零件的「大齒輪」帶動
       "meshesWith": ["center_wheel", "fourth_wheel"],  // 顯示用的咬合／接觸關係
       "motion": {
-        "type": "rotate",                // rotate | escape | pallet | balance | static
+        "type": "rotate",                // rotate | escape | pallet | balance | rotor | static
         "axis": [0, 1, 0],               // 選填：本地旋轉軸，預設 Y
         "referenceRpm": 1,               // 選填：設計上定義的轉速，只在齒數不足時使用
         "referenceNote": "依據說明"
@@ -136,7 +168,8 @@ src/
 | `rotate` | 發條盒、二輪、三輪、四輪等齒輪 | 依計算出的轉速連續轉動 |
 | `escape` | 擒縱輪 | 每半擺前進半個齒距（一跳一跳） |
 | `pallet` | 擒縱叉 | 每半擺在兩個鎖定位置間翻轉，擺角 `liftDeg`（預設 10°） |
-| `balance` | 擺輪 | 正弦擺動，振幅 `amplitudeDeg`（預設 270°） |
+| `balance` | 擺輪 | 正弦擺動，振幅 `amplitudeDeg`（省略時動畫用典型值 270°，介面不顯示） |
+| `rotor` | 自動盤 | 示意性的來回擺動（實際由手腕動作帶動，無法計算） |
 | `static` | 夾板等 | 不動 |
 
 ### 轉速怎麼算
@@ -146,7 +179,7 @@ src/
 3. 沿 `drivenBy` 鏈推算：被帶動輪的轉速 = 帶動輪轉速 × (帶動輪大齒輪齒數 ÷ 被帶動輪小齒齒數)
 4. 如果某段齒數是 `null`，鏈就斷在那裡，改用最靠近擒縱機構的 `referenceRpm` 補上，再繼續用齒數比推算；介面會標示「⚠ 齒數待查，以參考轉速顯示」
 5. 推算結果和其他零件的 `referenceRpm` 不一致時，規格分頁會顯示警告
-6. 完全無法計算的齒輪（例如 6497 的發條盒）在動畫中不轉，並標示原因
+6. 完全無法計算的齒輪（例如 6497 的發條盒，或齒數未知的擒縱輪）在動畫中不轉，並標示原因
 
 轉動方向由咬合關係決定：相鄰咬合的齒輪方向相反。
 
@@ -160,7 +193,7 @@ src/
 
 - 每個零件是一個 **node**，名稱 = `data.json` 的 `meshName`
   - 這個 node 底下可以有多個子 mesh（例如齒輪、齒軸、軸心），整組一起被選取、爆炸、轉動
-- 名稱用小寫英文加底線：`barrel`、`center_wheel`、`third_wheel`、`fourth_wheel`、`escape_wheel`、`pallet_fork`、`balance`、`main_plate`、`train_bridge`、`barrel_bridge`、`pallet_bridge`、`balance_cock`……
+- 名稱用小寫英文加底線：`barrel`、`center_wheel`、`third_wheel`、`fourth_wheel`、`escape_wheel`、`pallet_fork`、`balance`、`main_plate`、`train_bridge`、`barrel_bridge`、`pallet_bridge`、`balance_cock`、`rotor`……
 - 名稱在整個檔案中必須唯一
 - 不要用空白、`.`、`:`、`/`、`[ ]`。three.js 載入時會把空白換成 `_`，並刪掉其他符號，例如 Blender 自動加的 `barrel.001` 會變成 `barrel001` 而對不上
 - 沒有寫進 `data.json` 的頂層 node 會照常顯示，但不能點選（`npm run validate` 會列出來提醒你）
@@ -233,11 +266,25 @@ npm run dev
 
 ---
 
-## Unitas 6497 示意模型與資料現況
+## 目前收錄的機芯與資料現況
 
-`public/calibers/eta-6497/model.glb` 是由 `scripts/generate-6497.ts` 產生的**簡化示意模型**：齒輪為梯形齒的平板、夾板是包住軸心的凸包形狀，位置大致合理但不是精確尺寸。換成真實模型時，只要 node 名稱與原點符合上面的規則即可。
+| 品牌 | 機芯 | 類型 | 直徑 | 擺頻 |
+|---|---|---|---|---|
+| ETA | Unitas 6497-1 | 手上鍊 | 36.6 mm | 18,000 vph |
+| ETA | 2824-2 | 自動 | 25.6 mm | 28,800 vph |
+| Sellita | SW200-1 | 自動 | 25.6 mm | 28,800 vph |
+| Seiko | NH35A | 自動 | 27.4 mm | 21,600 vph |
+| Rolex | 3135 | 自動 | 28.5 mm | 28,800 vph |
+| Omega | 1861 | 手上鍊（計時） | 27.0 mm | 21,600 vph |
+| Miyota | 9015 | 自動 | 26.0 mm | 28,800 vph |
 
-齒數現況（詳見 `data.json` 的 `teethNote`、`todo` 與 `sources`）：
+規格數字都附有來源（見各 `data.json` 的 `sources`），來源之間不一致的地方記在 `specNotes`。
+
+**3D 模型全部是 `scripts/caliber-model.ts` 產生的通用示意模型**：同一套簡化佈局依各機芯直徑縮放並旋轉，自動上鍊機芯加上自動盤。它不代表各型號的實際輪系位置（例如中央秒針的配置），也省略了自動上鍊輪系、日期機構與 Omega 1861 的計時機構。換成真實模型時，只要 node 名稱與原點符合上面的規則即可。
+
+### 齒數
+
+**Unitas 6497-1**（詳見 `data.json` 的 `teethNote`、`todo` 與 `sources`）：
 
 | 零件 | 大齒輪 | 小齒 | 狀態 |
 |---|---|---|---|
@@ -248,11 +295,12 @@ npm run dev
 | 擒縱輪 | 15 | TODO | 15 齒為瑞士槓桿式標準 |
 
 - 80／60／10／8 這組數字來自 horology-student.org 的輪系表，但建置時原頁面無法直接存取，是經由搜尋摘要取得，**需要查證**。中心輪 80/10 × 三輪 60/8 = 60，與「三輪 7.5 分鐘一轉」的獨立記載一致
-- 因為四輪與擒縱輪小齒的齒數未知，目前的轉速是：擒縱輪由擺頻算出（10 rpm）；四輪用參考轉速 1 rpm（小秒針的設計定義）；三輪與中心輪再由齒數比推算（7.5 分鐘、60 分鐘一轉，並和中心輪的參考值一致）
-- 示意模型中齒數未知的齒輪用視覺佔位齒數繪製（見 `generate-6497.ts` 的 `VISUAL_PLACEHOLDER`），**不代表真實數值**
-- 動力儲存 46 小時是 6497-1 常見的規格數字，尚未附出處
+- 目前的轉速：擒縱輪由擺頻算出（10 rpm）；四輪用參考轉速 1 rpm（秒針的設計定義）；三輪與中心輪再由齒數比推算（7.5 分鐘、60 分鐘一轉，並和中心輪的參考值一致）
 
-補齊齒數後，只要改 `data.json`，轉速就會自動改成全部由齒數比計算（`npm test` 中有完整鏈的測試範例）。
+**其他機芯**：齒數全部標為 TODO（沒有找到可靠出處，不填推測值）。因此運轉動畫中只有中心輪（1 小時一轉）與四輪（1 分鐘一轉）依參考轉速轉動，擺輪與擒縱叉依擺頻擺動；三輪、發條盒與擒縱輪因為齒數未知而不轉，介面上會標示原因。
+
+- 示意模型中齒數未知的齒輪用視覺佔位齒數繪製（見 `caliber-model.ts` 的 `VISUAL_PLACEHOLDER`），**不代表真實數值**
+- 補齊齒數後只要改 `data.json`（並執行 `npm run generate:models <id>` 讓示意模型的齒數一起更新），轉速就會自動改用齒數比計算
 
 ---
 

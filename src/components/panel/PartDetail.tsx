@@ -11,6 +11,7 @@ function Teeth({ value }: { value: number | null | undefined }) {
 const MOTION_TEXT: Record<string, string> = {
   pallet: '隨擺輪每半擺左右翻轉一次',
   balance: '以固定頻率來回擺動',
+  rotor: '隨手腕動作轉動（動畫中的擺動僅為示意）',
   static: '固定不動',
 };
 
@@ -101,7 +102,8 @@ export function PartDetail({ part, data, kinematics }: { part: CaliberPart; data
             </>
           ) : part.motion.type === 'balance' ? (
             <>
-              每秒來回 {kinematics.balanceHz} 次（{kinematics.beatsPerSecond} 次半擺），振幅約 ±{part.motion.amplitudeDeg ?? 270}°
+              每秒來回 {kinematics.balanceHz} 次（{kinematics.beatsPerSecond} 次半擺）
+              {part.motion.amplitudeDeg != null && `，振幅約 ±${part.motion.amplitudeDeg}°`}
             </>
           ) : (
             MOTION_TEXT[part.motion.type]

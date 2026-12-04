@@ -35,7 +35,7 @@ export function CaliberPage() {
       <div className="page-message">
         <p>找不到機芯「{id}」。</p>
         <p className="note">{error?.message}</p>
-        <Link to="/">← 回到機芯清單</Link>
+        <Link to="/">← 回到品牌列表</Link>
       </div>
     );
 

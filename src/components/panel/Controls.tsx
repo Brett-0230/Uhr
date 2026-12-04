@@ -20,7 +20,7 @@ export function Controls({ data }: { data: CaliberData }) {
     if (!p.transparentGroup) continue;
     groups.set(p.transparentGroup, [...(groups.get(p.transparentGroup) ?? []), p.meshName]);
   }
-  const GROUP_LABEL: Record<string, string> = { plates: '夾板半透明' };
+  const GROUP_LABEL: Record<string, string> = { plates: '夾板半透明', rotor: '自動盤半透明' };
 
   return (
     <div className="controls">

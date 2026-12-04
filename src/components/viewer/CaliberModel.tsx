@@ -112,13 +112,16 @@ export function CaliberModel({ data, kinematics }: Props) {
       balanceHz: kinematics.balanceHz,
       amplitudeDeg: balance?.motion.amplitudeDeg ?? 270,
       liftDeg: pallet?.motion.liftDeg ?? 10,
-      escapeTeeth: escape?.teeth?.wheel ?? 15,
+      // 齒數未知時擒縱輪不轉（見下方 escape 分支），這裡的值不會被使用
+      escapeTeeth: escape?.teeth?.wheel ?? 1,
     };
   }, [data, kinematics]);
 
   // ---- 每一幀：爆炸位移、運轉、材質狀態 ----
   const simTime = useRef(0);
   const explodeNow = useRef(0);
+  /** 自動盤的示意擺動用實際時間，不受倍率影響 */
+  const rotorTime = useRef(0);
 
   useFrame((_, delta) => {
     const { explode, running, speed, selected, hovered, transparent } = useViewerStore.getState();
@@ -126,7 +129,10 @@ export function CaliberModel({ data, kinematics }: Props) {
 
     explodeNow.current = THREE.MathUtils.damp(explodeNow.current, explode, 8, dt);
     if (Math.abs(explodeNow.current - explode) < 1e-4) explodeNow.current = explode;
-    if (running) simTime.current += dt * speed;
+    if (running) {
+      simTime.current += dt * speed;
+      rotorTime.current += dt;
+    }
     const t = simTime.current;
 
     for (const [name, rt] of parts) {
@@ -141,11 +147,15 @@ export function CaliberModel({ data, kinematics }: Props) {
         if (s?.rps) angle = s.sign * Math.PI * 2 * s.rps * t;
       } else if (motion === 'escape') {
         const s = kinematics.speeds[name];
-        angle = (s?.sign ?? 1) * escapeWheelAngle(t, escParams);
+        if (s?.rps) angle = s.sign * escapeWheelAngle(t, escParams);
       } else if (motion === 'pallet') {
         angle = palletAngle(t, escParams);
       } else if (motion === 'balance') {
         angle = balanceAngle(t, escParams);
+      } else if (motion === 'rotor') {
+        // 示意：緩慢來回擺動，偶爾轉過大角度
+        const rt2 = rotorTime.current;
+        angle = 1.4 * Math.sin(rt2 * 0.9) + 0.8 * Math.sin(rt2 * 0.37 + 1);
       }
       tmpQ.setFromAxisAngle(rt.axis, angle);
       rt.node.quaternion.copy(rt.baseQuaternion).multiply(tmpQ);

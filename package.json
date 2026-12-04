@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "generate:6497": "tsx scripts/generate-6497.ts",
+    "generate:models": "tsx scripts/generate-models.ts",
     "validate": "tsx scripts/validate-calibers.ts",
     "copy-draco": "tsx scripts/copy-draco.ts"
   },

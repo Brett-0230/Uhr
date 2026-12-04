@@ -55,6 +55,7 @@ describe('computeKinematics – 完整齒數鏈', () => {
   it('從擒縱輪一路推到中心輪', () => {
     const data: CaliberData = {
       id: 't',
+      brand: 'test',
       specs: { ...data6497.specs, frequencyVph: 21600 },
       parts: [
         { meshName: 'c', nameZh: '', nameEn: '', description: '', teeth: { wheel: 80, pinion: 12 }, motion: { type: 'rotate', referenceRpm: 1 / 60 }, explode: { direction: [0, 1, 0], distance: 0 } },
@@ -79,5 +80,24 @@ describe('escapement', () => {
     const t = 60; // 60 秒
     const turns = (escapeWheelAngle(t, p) - escapeWheelAngle(0, p)) / (Math.PI * 2);
     expect(turns).toBeCloseTo(10, 6); // 10 rpm
+  });
+});
+
+describe('computeKinematics – 齒數全部未知（例如 ETA 2824-2 示意資料）', () => {
+  const data = JSON.parse(
+    readFileSync(resolve(__dirname, '../../public/calibers/eta-2824/data.json'), 'utf8'),
+  ) as CaliberData;
+  const k = computeKinematics(data);
+
+  it('28,800 vph = 4 Hz', () => {
+    expect(k.balanceHz).toBe(4);
+  });
+
+  it('只用參考轉速，不推算齒數未知的齒輪', () => {
+    expect(k.speeds.fourth_wheel.source).toBe('reference');
+    expect(k.speeds.center_wheel.source).toBe('reference');
+    expect(k.speeds.third_wheel.rps).toBeNull();
+    expect(k.speeds.escape_wheel.rps).toBeNull();
+    expect(k.speeds.barrel.rps).toBeNull();
   });
 });

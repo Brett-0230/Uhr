@@ -78,9 +78,9 @@ export function Panel({ data, kinematics, sheetOpen, onSheetToggle }: Props) {
       </div>
 
       <header className="panel-header">
-        <Link to="/" className="back">
-          ← 機芯清單
-        </Link>
+        <nav className="back">
+          <Link to="/">機芯資料庫</Link> › <Link to={`/brand/${data.brand}`}>{data.specs.manufacturer}</Link>
+        </nav>
         <h1>{data.specs.name}</h1>
         <p className="sub">
           {data.specs.manufacturer} · {TYPE_LABEL[data.specs.type]} · {data.specs.frequencyVph.toLocaleString('zh-TW')} vph

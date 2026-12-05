@@ -48,6 +48,11 @@ export interface ModelConfig {
    * german-silver = 德國銀（Glashütte 常見，偏暖的淡金色），寶石用金套筒加螺絲固定
    */
   plate?: 'rhodium' | 'german-silver';
+  /**
+   * 擺輪夾板手工雕花（例如朗格）。數字 = 亂數種子：
+   * 手刻的每一片都不同，種子不同，花葉的位置與捲曲就不同
+   */
+  engravedCockSeed?: number;
 }
 
 interface PartData {
@@ -184,8 +189,21 @@ function planarUV(g: THREE.BufferGeometry) {
 }
 
 /** 在 parent 底下加一個 mesh 子 node */
-function addMesh(parent: Node, name: string, material: Material, geoms: THREE.BufferGeometry[], opts: { uv?: boolean } = {}) {
+function addMesh(
+  parent: Node,
+  name: string,
+  material: Material,
+  geoms: THREE.BufferGeometry[],
+  opts: { uv?: boolean; uvFn?: (x: number, z: number) => [number, number] } = {},
+) {
   const g = toPrimitiveGeometry(geoms);
+  // 自訂 UV 用佈局座標（XF 之前）計算
+  let customUV: Float32Array | null = null;
+  if (opts.uvFn) {
+    const p = g.getAttribute('position');
+    customUV = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) customUV.set(opts.uvFn(p.getX(i), p.getZ(i)), i * 2);
+  }
   g.applyMatrix4(XF);
   const pos = doc
     .createAccessor(`${name}_pos`)
@@ -198,8 +216,12 @@ function addMesh(parent: Node, name: string, material: Material, geoms: THREE.Bu
     .setArray(new Float32Array(g.getAttribute('normal').array))
     .setBuffer(buffer);
   const prim = doc.createPrimitive().setAttribute('POSITION', pos).setAttribute('NORMAL', nor).setMaterial(material);
-  if (opts.uv) {
-    const uv = doc.createAccessor(`${name}_uv`).setType('VEC2').setArray(planarUV(g)).setBuffer(buffer);
+  if (opts.uv || customUV) {
+    const uv = doc
+      .createAccessor(`${name}_uv`)
+      .setType('VEC2')
+      .setArray(customUV ?? planarUV(g))
+      .setBuffer(buffer);
     prim.setAttribute('TEXCOORD_0', uv);
   }
   const mesh = doc.createMesh(name).addPrimitive(prim);
@@ -371,9 +393,16 @@ const arbor = (y0: number, y1: number, r = 0.22) => cylinderY(r, y0, y1 - y0, 20
 const TOP = Y.bridge + Y.bridgeH;
 const BEVEL = 0.1;
 /** 夾板本體：頂面（日內瓦波紋）＋ 側面與倒角（拋光） */
-function bridgeBody(n: Node, name: string, s: THREE.Shape, segments = 48) {
+function bridgeBody(
+  n: Node,
+  name: string,
+  s: THREE.Shape,
+  segments = 48,
+  top?: { material: Material; uvFn: (x: number, z: number) => [number, number] },
+) {
   const b = extrudeYSplit(s, Y.bridge, Y.bridgeH, segments, BEVEL);
-  addMesh(n, `${name}_body`, M.bridge, [b.caps], { uv: true });
+  if (top) addMesh(n, `${name}_body`, top.material, [b.caps], { uvFn: top.uvFn });
+  else addMesh(n, `${name}_body`, M.bridge, [b.caps], { uv: true });
   addMesh(n, `${name}_bevel`, M.bevel, [b.sides]);
 }
 /** 燒藍螺絲 */
@@ -459,12 +488,36 @@ const mid = (a: V2, b: V2, k = 0.5): V2 => ({ x: a.x + (b.x - a.x) * k, z: a.z +
   const n = part('balance_cock');
   const len = Math.hypot(Bal.x, Bal.z);
   const anchor: V2 = { x: (Bal.x / len) * 15.2, z: (Bal.z / len) * 15.2 };
+  const r0 = 1.5;
+  const r1 = 2.4;
   const s = hullShape([
-    { x: Bal.x, z: Bal.z, r: 1.5 },
-    { x: anchor.x, z: anchor.z, r: 2.4 },
+    { x: Bal.x, z: Bal.z, r: r0 },
+    { x: anchor.x, z: anchor.z, r: r1 },
   ]);
   addCircleHole(s, Bal.x, Bal.z, 0.22);
-  bridgeBody(n, 'balance_cock', s);
+  let top: Parameters<typeof bridgeBody>[4];
+  if (cfg.engravedCockSeed !== undefined) {
+    // 夾板本地座標：原點 = 擺輪軸心，+x 指向固定螺絲（見 src/lib/engraving.ts）
+    const d = 15.2 - len;
+    const ux = Bal.x / len;
+    const uz = Bal.z / len;
+    const L = r0 + d + r1;
+    const W = 2 * Math.max(r0, r1);
+    const engraved = mat('finish_engraved', plateColor, 1, 0.3).setExtras({
+      engraving: { r0, r1, d: Number(d.toFixed(4)), seed: cfg.engravedCockSeed },
+    });
+    top = {
+      material: engraved,
+      uvFn: (x, z) => {
+        const dx = x - Bal.x;
+        const dz = z - Bal.z;
+        const lx = dx * ux + dz * uz;
+        const ly = -dx * uz + dz * ux;
+        return [(lx + r0) / L, (ly + W / 2) / W];
+      },
+    };
+  }
+  bridgeBody(n, 'balance_cock', s, 48, top);
   jewelsAt(n, 'balance_cock', [Bal]);
   screwsAt(n, 'balance_cock', [anchor], 0.55);
 }

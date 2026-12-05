@@ -13,12 +13,14 @@
  * | finish_gold            | 鍍金齒輪                                |
  * | finish_gold_polished   | 金套筒                                  |
  * | finish_ruby            | 紅寶石軸承                              |
+ * | finish_engraved        | 手工雕花（擺輪夾板），參數放在材質 extras |
  *
  * 基本顏色沿用 glb 裡的 baseColor（例如德國銀與鍍銠的夾板顏色不同）。
  * 日內瓦波紋與珍珠紋需要 UV（TEXCOORD_0），單位為 mm、平面投影（見 README）。
  * 其他名稱的材質維持原樣，所以從 CAD 匯出、自帶貼圖的真實模型不受影響。
  */
 import * as THREE from 'three';
+import { engravingTextures, type EngravingParams } from './engraving';
 
 export type Quality = 'high' | 'low';
 
@@ -184,6 +186,20 @@ export function createFinishMaterial(src: THREE.Material, quality: Quality): THR
       return new THREE.MeshPhysicalMaterial({ ...common, roughness: 0.28 });
     case 'finish_gold_polished':
       return new THREE.MeshPhysicalMaterial({ ...common, roughness: 0.08 });
+    case 'finish_engraved': {
+      // 參數由模型生成器寫在材質的 extras（GLTFLoader 會放進 userData）
+      const p = src.userData.engraving as EngravingParams | undefined;
+      if (!p) return new THREE.MeshPhysicalMaterial({ ...common, roughness: 0.3 });
+      const t = engravingTextures(p, high ? 96 : 56);
+      return new THREE.MeshPhysicalMaterial({
+        ...common,
+        map: t.color,
+        roughness: 1, // 乘上 roughnessMap
+        roughnessMap: t.roughness,
+        normalMap: t.normal,
+        normalScale: new THREE.Vector2(high ? 1 : 0.7, high ? 1 : 0.7),
+      });
+    }
     case 'finish_ruby':
       // 軸承寶石很小，折射（transmission）幾乎看不出來又多耗一次算圖，
       // 改用深紅色、極光滑的清漆層加一點自發光，模擬寶石的透亮感

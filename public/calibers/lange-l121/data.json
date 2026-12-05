@@ -287,7 +287,7 @@
       "meshName": "balance_cock",
       "nameZh": "擺輪夾板",
       "nameEn": "Balance cock",
-      "description": "只在一端固定的懸臂夾板，支撐擺輪上方的軸承，通常也裝有調整快慢的機構。",
+      "description": "只在一端固定的懸臂夾板，支撐擺輪上方的軸承，通常也裝有調整快慢的機構。朗格的擺輪夾板約 4 × 10 mm，以徒手雕刻傳統花卉紋：螺絲周圍一朵花，花葉延伸到兩端，外圍一條細框線，每一片都不同。模型的雕花是依這段描述程式產生的示意，不是實物掃描。",
       "motion": {
         "type": "static"
       },
@@ -355,6 +355,16 @@
       "title": "A. Lange & Söhne Collection Overview 2020（經銷商轉載）",
       "url": "https://www.embassy.ch/wp-content/uploads/2020/08/ALS_CollectionOverview_EN_2020_high-res_2069928.pdf",
       "note": "Lange 1：L121.1、43 石、72 h、機芯直徑 30.6 mm。"
+    },
+    {
+      "title": "A. Lange & Söhne：Lange 1",
+      "url": "https://www.alange-soehne.com/en/timepieces/lange1",
+      "note": "擺輪夾板約 4 × 10 mm，徒手雕刻傳統花卉紋，每片獨一無二。"
+    },
+    {
+      "title": "A. Lange & Söhne Press：The cutting edge",
+      "url": "https://press.alange-soehne.com/the-cutting-edge/",
+      "note": "雕花構圖：中央螺絲周圍一朵花、花葉延伸到角落、外圍細線框；每片的刻線深度與角度都不同。"
     }
   ]
 }

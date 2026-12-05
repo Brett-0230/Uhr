@@ -243,10 +243,12 @@ src/
 | `finish_gold` | 鍍金齒輪 | |
 | `finish_gold_polished` | 金套筒 | |
 | `finish_ruby` | 紅寶石軸承 | |
+| `finish_engraved` | 手工雕花（擺輪夾板） | 需要 UV 與材質 extras `engraving: {r0, r1, d, seed}`，見 `src/lib/engraving.ts` |
 
 - 需要 UV 的兩種：UV 單位是 mm，從錶背方向平面投影（u = X、v = −Z）。所有夾板用同一個投影，波紋才會連續橫跨不同夾板，跟真的機芯一樣
 - 其他名稱的材質完全不處理。真實模型如果已經有自己的貼圖，保留原本的材質名稱即可
 - 示意模型的夾板顏色：`scripts/generate-models.ts` 裡設 `plate: 'german-silver'` 會改成德國銀（Glashütte 常見的淡金色），寶石改用金套筒加螺絲固定（目前用在朗格 L121.1）
+- 擺輪夾板雕花：設 `engravedCockSeed: <數字>` 會把擺輪夾板頂面換成程式產生的花卉雕刻（螺絲周圍一朵花、花葉延伸、細線框，依朗格官方描述）。種子不同紋路就不同，就像每片手刻都不一樣。目前只用在朗格 L121.1（官方說明其擺輪夾板為手工雕刻）
 
 ---
 

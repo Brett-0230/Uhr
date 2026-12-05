@@ -390,6 +390,26 @@ npm run dev
 | Cartier | 1904-PS MC | 自動 | 25.6 mm | 28,800 vph |
 | Tudor | MT5612 | 自動 | 31.8 mm | 28,800 vph |
 | Panerai | P.6000 | 手動 | 34.97 mm | 21,600 vph |
+| ETA | 7001 | 手動 | 23.3 mm | 21,600 vph |
+| ETA | 7753 | 自動（計時） | 30.0 mm | 28,800 vph |
+| Sellita | SW100 a | 自動 | 17.2 mm | 28,800 vph |
+| Sellita | SW210-1 | 手動 | 25.6 mm | 28,800 vph |
+| Sellita | SW510 BH b | 自動（計時） | 30.0 mm | 28,800 vph |
+| Seiko | NH34A | 自動（GMT） | 27.4 mm | 21,600 vph |
+| Seiko | NH38A | 自動 | 27.4 mm | 21,600 vph |
+| Miyota | 9075 | 自動（GMT） | 26.0 mm | 28,800 vph |
+| Grand Seiko | 9SA4 | 手動 | 31.0 mm | 36,000 vph |
+| Tudor | MT5652 | 自動（GMT） | 31.8 mm | 28,800 vph |
+| Breitling | B20 | 自動 | 31.8 mm | 28,800 vph |
+| Omega | 8806 | 自動 | 29.0 mm | 25,200 vph |
+| IWC | 82200 | 自動 | 30.0 mm | 28,800 vph |
+| NOMOS | DUW 6101 | 自動 | 35.2 mm | 21,600 vph |
+| Audemars Piguet | 2121 | 自動 | 28.4 mm | 19,800 vph |
+| Patek Philippe | 215 PS | 手動 | 21.9 mm | 28,800 vph |
+| Vacheron Constantin | 4400 AS | 手動 | 28.6 mm | 28,800 vph |
+| A. Lange & Söhne | L093.1 | 手動 | 28.0 mm | 21,600 vph |
+| Panerai | P.3000 | 手動 | 37.2 mm | 21,600 vph |
+| Rolex | 3132 | 自動 | 28.5 mm | 28,800 vph |
 
 規格數字都附有來源（見各 `data.json` 的 `sources`），來源之間不一致的地方記在 `specNotes`。
 

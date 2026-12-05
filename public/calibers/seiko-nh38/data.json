@@ -1,0 +1,339 @@
+{
+  "id": "seiko-nh38",
+  "brand": "seiko",
+  "specs": {
+    "name": "Seiko NH38A",
+    "manufacturer": "Seiko（SII／TMI）",
+    "type": "automatic",
+    "diameterMm": 27.4,
+    "thicknessMm": 5.32,
+    "jewels": 24,
+    "frequencyVph": 21600,
+    "powerReserveH": 41
+  },
+  "specNotes": {
+    "diameterMm": "外徑 27.40 mm；使用錶盤墊圈時裝殼直徑 29.36 mm。"
+  },
+  "summary": "NH35A 的無日期版本，常見於鏤空或無日期設計的錶款。",
+  "modelNote": "目前的 3D 模型是程式產生的通用示意模型：零件種類與大小比例供理解結構，輪系位置並非此型號的實際佈局。",
+  "parts": [
+    {
+      "meshName": "main_plate",
+      "nameZh": "主夾板",
+      "nameEn": "Main plate",
+      "description": "機芯的底座，輪系的下方軸承（寶石）都裝在主夾板上，錶盤固定在它的另一面。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance": 6.0
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "barrel",
+      "nameZh": "發條盒",
+      "nameEn": "Mainspring barrel",
+      "description": "內藏發條，是整個機芯的動力來源。自動盤轉動或轉動錶冠都會把發條捲緊；發條釋放時帶動發條盒外圈的齒輪緩慢轉動，把能量送進輪系。",
+      "teeth": {
+        "wheel": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "發條盒齒數"
+      ],
+      "meshesWith": [
+        "center_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          -0.15,
+          1,
+          -0.1
+        ],
+        "distance": 10.5
+      }
+    },
+    {
+      "meshName": "center_wheel",
+      "nameZh": "二輪（中心輪）",
+      "nameEn": "Center wheel",
+      "description": "每小時轉一圈，帶動分針。它的小齒被發條盒帶動，大齒輪再推動三輪。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "barrel",
+      "meshesWith": [
+        "barrel",
+        "third_wheel"
+      ],
+      "motion": {
+        "type": "rotate",
+        "referenceRpm": 0.016666666666666666,
+        "referenceNote": "中心輪帶動分針，依設計每小時 1 轉。"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 3.0
+      }
+    },
+    {
+      "meshName": "third_wheel",
+      "nameZh": "三輪",
+      "nameEn": "Third wheel",
+      "description": "中心輪與四輪之間的過渡輪，負責把轉速再提高。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "center_wheel",
+      "meshesWith": [
+        "center_wheel",
+        "fourth_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          0.1,
+          1,
+          -0.1
+        ],
+        "distance": 7.5
+      }
+    },
+    {
+      "meshName": "fourth_wheel",
+      "nameZh": "四輪（秒輪）",
+      "nameEn": "Fourth wheel",
+      "description": "每分鐘轉一圈，延伸的軸帶動中央秒針。它的大齒輪推動擒縱輪的小齒。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "third_wheel",
+      "meshesWith": [
+        "third_wheel",
+        "escape_wheel"
+      ],
+      "motion": {
+        "type": "rotate",
+        "referenceRpm": 1,
+        "referenceNote": "四輪帶動秒針，依設計每分鐘 1 轉。"
+      },
+      "explode": {
+        "direction": [
+          0.15,
+          1,
+          0
+        ],
+        "distance": 5.2
+      }
+    },
+    {
+      "meshName": "escape_wheel",
+      "nameZh": "擒縱輪",
+      "nameEn": "Escape wheel",
+      "description": "輪系的最後一個齒輪。它被擒縱叉一次放行半個齒距，把連續的轉動變成一跳一跳的前進，同時每次推擒縱叉一下，補充擺輪損失的能量。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。（齒數未知時無法計算轉速，動畫中不轉動。）",
+      "todo": [
+        "擒縱輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "fourth_wheel",
+      "meshesWith": [
+        "fourth_wheel",
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "escape"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 9.7
+      }
+    },
+    {
+      "meshName": "pallet_fork",
+      "nameZh": "擒縱叉",
+      "nameEn": "Pallet fork",
+      "description": "兩端的寶石（進瓦、出瓦）輪流卡住擒縱輪，叉口被擺輪上的衝擊釘撥動。擺輪每經過中心一次，擒縱叉就翻到另一邊，放行擒縱輪半個齒距。",
+      "meshesWith": [
+        "escape_wheel",
+        "balance"
+      ],
+      "motion": {
+        "type": "pallet",
+        "liftDeg": 10
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 12.0
+      }
+    },
+    {
+      "meshName": "balance",
+      "nameZh": "擺輪與游絲",
+      "nameEn": "Balance wheel & hairspring",
+      "description": "機芯的「心臟」。擺輪與游絲組成振盪器，以固定頻率來回擺動，決定走時快慢。此機芯每小時 21,600 次半擺，也就是每秒來回 3 次。",
+      "meshesWith": [
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "balance"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 15.0
+      }
+    },
+    {
+      "meshName": "barrel_bridge",
+      "nameZh": "發條盒夾板",
+      "nameEn": "Barrel bridge",
+      "description": "固定發條盒的上方夾板，上面裝著上鍊用的棘輪。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 19.5
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "train_bridge",
+      "nameZh": "輪系夾板",
+      "nameEn": "Train bridge",
+      "description": "固定二輪、三輪、四輪與擒縱輪上方軸承的夾板。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 18.0
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "pallet_bridge",
+      "nameZh": "擒縱叉夾板",
+      "nameEn": "Pallet bridge",
+      "description": "固定擒縱叉上方軸承的小夾板。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 16.5
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "balance_cock",
+      "nameZh": "擺輪夾板",
+      "nameEn": "Balance cock",
+      "description": "只在一端固定的懸臂夾板，支撐擺輪上方的軸承，通常也裝有調整快慢的機構。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 22.5
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "rotor",
+      "nameZh": "自動盤",
+      "nameEn": "Oscillating weight (rotor)",
+      "description": "半圓形的偏心重錘，手腕擺動時繞中心轉動，透過自動上鍊輪系把發條捲緊。示意模型省略了自動上鍊輪系；運轉動畫中的擺動只是示意，實際由手腕動作帶動。",
+      "motion": {
+        "type": "rotor"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 29.9
+      },
+      "transparentGroup": "rotor"
+    }
+  ],
+  "watches": [],
+  "sources": [
+    {
+      "title": "Time Module：NH38 規格表",
+      "url": "https://www.timemodule.com/uploads/attachments/download/Spec%20Sheet/NH38_SS.pdf",
+      "note": "Φ27.40 mm（含墊圈 Φ29.36 mm）、高 5.32 mm。"
+    },
+    {
+      "title": "Caliber Corner：Seiko NH38A",
+      "url": "https://calibercorner.com/seiko-sii-caliber-nh38a/",
+      "note": "24 石、21,600 vph、約 41 h；NH35A 的無日期版本。"
+    }
+  ]
+}

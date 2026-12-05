@@ -418,5 +418,55 @@
     "diameterMm": 26.0,
     "frequencyVph": 28800,
     "summary": "帝舵為中型錶款設計的自動上鍊機芯，COSC 認證、矽游絲、約 70 小時動力儲存，2018 年隨 39 mm 的 Black Bay Fifty-Eight 推出；新款 Black Bay 58 已改用 MT5400-U。"
+  },
+  {
+    "id": "eta-2836",
+    "brand": "eta",
+    "name": "ETA 2836-2",
+    "manufacturer": "ETA",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "在 2824-2 上加上星期顯示的自動上鍊機芯（星期日曆），尺寸與 2824-2 相同為 11½ 法分。"
+  },
+  {
+    "id": "seiko-4r36",
+    "brand": "seiko",
+    "name": "Seiko 4R36",
+    "manufacturer": "Seiko",
+    "type": "automatic",
+    "diameterMm": 27.4,
+    "frequencyVph": 21600,
+    "summary": "精工自用的自動上鍊機芯，可手上鍊、停秒，3 點鐘顯示星期與日期；與供應外部品牌的 NH36 基本相同，4R35 則是只有日期的版本。"
+  },
+  {
+    "id": "omega-9900",
+    "brand": "omega",
+    "name": "Omega 9900",
+    "manufacturer": "Omega",
+    "type": "automatic",
+    "diameterMm": 32.5,
+    "frequencyVph": 28800,
+    "summary": "歐米茄的自動上鍊計時機芯：導柱輪、同軸擒縱、矽游絲，通過 METAS 大師天文台認證；2016 年隨 Seamaster Planet Ocean 推出，接替 9300。"
+  },
+  {
+    "id": "miyota-9039",
+    "brand": "miyota",
+    "name": "Miyota 9039",
+    "manufacturer": "Miyota（Citizen）",
+    "type": "automatic",
+    "diameterMm": 26.0,
+    "frequencyVph": 28800,
+    "summary": "Miyota 9 系列的薄型自動上鍊機芯，28,800 vph，機芯本體厚 3.9 mm。"
+  },
+  {
+    "id": "eta-2671",
+    "brand": "eta",
+    "name": "ETA 2671",
+    "manufacturer": "ETA",
+    "type": "automatic",
+    "diameterMm": 17.2,
+    "frequencyVph": 28800,
+    "summary": "ETA 的小型自動上鍊機芯，直徑只有 17.2 mm，常用於女錶。"
   }
 ]

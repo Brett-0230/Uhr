@@ -57,6 +57,11 @@ export const MODEL_CONFIGS: ModelConfig[] = [
   { id: 'sellita-sw500', diameterMm: 30.0, rotationDeg: -155, automatic: true },
   { id: 'gs-9s85', diameterMm: 28.4, rotationDeg: 5, automatic: true },
   { id: 'tudor-mt5402', diameterMm: 26.0, rotationDeg: -105, automatic: true },
+  { id: 'eta-2836', diameterMm: 25.6, rotationDeg: 70, automatic: true },
+  { id: 'seiko-4r36', diameterMm: 27.4, rotationDeg: -45, automatic: true },
+  { id: 'omega-9900', diameterMm: 32.5, rotationDeg: 175, automatic: true },
+  { id: 'miyota-9039', diameterMm: 26.0, rotationDeg: -10, automatic: true },
+  { id: 'eta-2671', diameterMm: 17.2, rotationDeg: 120, automatic: true },
 ];
 
 const only = process.argv[2];

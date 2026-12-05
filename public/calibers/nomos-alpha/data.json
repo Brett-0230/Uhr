@@ -1,0 +1,336 @@
+{
+  "id": "nomos-alpha",
+  "brand": "nomos",
+  "specs": {
+    "name": "NOMOS Alpha",
+    "manufacturer": "NOMOS Glashütte",
+    "type": "manual",
+    "diameterMm": 23.3,
+    "thicknessMm": 2.6,
+    "jewels": 17,
+    "frequencyVph": 21600,
+    "powerReserveH": 43
+  },
+  "specNotes": {
+    "diameterMm": "原廠標示 10½ 法分（23.3 mm）。",
+    "frequencyVph": "只找到零售商資料，原廠頁面未列擺頻。",
+    "powerReserveH": "原廠標示最多 43 小時。"
+  },
+  "summary": "NOMOS 自製的小型手上鍊機芯，高度只有 2.6 mm，用於 Tangente 等經典款。",
+  "modelNote": "目前的 3D 模型是程式產生的通用示意模型：零件種類與大小比例供理解結構，輪系位置並非此型號的實際佈局。",
+  "parts": [
+    {
+      "meshName": "main_plate",
+      "nameZh": "主夾板",
+      "nameEn": "Main plate",
+      "description": "機芯的底座，輪系的下方軸承（寶石）都裝在主夾板上，錶盤固定在它的另一面。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance": 5.1
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "barrel",
+      "nameZh": "發條盒",
+      "nameEn": "Mainspring barrel",
+      "description": "內藏發條，是整個機芯的動力來源。轉動錶冠把發條捲緊，發條釋放時帶動發條盒外圈的齒輪緩慢轉動，把能量送進輪系。",
+      "teeth": {
+        "wheel": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "發條盒齒數"
+      ],
+      "meshesWith": [
+        "center_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          -0.15,
+          1,
+          -0.1
+        ],
+        "distance": 8.9
+      }
+    },
+    {
+      "meshName": "center_wheel",
+      "nameZh": "二輪（中心輪）",
+      "nameEn": "Center wheel",
+      "description": "每小時轉一圈，帶動分針。它的小齒被發條盒帶動，大齒輪再推動三輪。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "barrel",
+      "meshesWith": [
+        "barrel",
+        "third_wheel"
+      ],
+      "motion": {
+        "type": "rotate",
+        "referenceRpm": 0.016666666666666666,
+        "referenceNote": "中心輪帶動分針，依設計每小時 1 轉。"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 2.5
+      }
+    },
+    {
+      "meshName": "third_wheel",
+      "nameZh": "三輪",
+      "nameEn": "Third wheel",
+      "description": "中心輪與四輪之間的過渡輪，負責把轉速再提高。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "center_wheel",
+      "meshesWith": [
+        "center_wheel",
+        "fourth_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          0.1,
+          1,
+          -0.1
+        ],
+        "distance": 6.4
+      }
+    },
+    {
+      "meshName": "fourth_wheel",
+      "nameZh": "四輪（秒輪）",
+      "nameEn": "Fourth wheel",
+      "description": "每分鐘轉一圈，帶動錶盤上的小秒針。它的大齒輪推動擒縱輪的小齒。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "third_wheel",
+      "meshesWith": [
+        "third_wheel",
+        "escape_wheel"
+      ],
+      "motion": {
+        "type": "rotate",
+        "referenceRpm": 1,
+        "referenceNote": "四輪帶動秒針，依設計每分鐘 1 轉。"
+      },
+      "explode": {
+        "direction": [
+          0.15,
+          1,
+          0
+        ],
+        "distance": 4.5
+      }
+    },
+    {
+      "meshName": "escape_wheel",
+      "nameZh": "擒縱輪",
+      "nameEn": "Escape wheel",
+      "description": "輪系的最後一個齒輪。它被擒縱叉一次放行半個齒距，把連續的轉動變成一跳一跳的前進，同時每次推擒縱叉一下，補充擺輪損失的能量。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。（齒數未知時無法計算轉速，動畫中不轉動。）",
+      "todo": [
+        "擒縱輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "fourth_wheel",
+      "meshesWith": [
+        "fourth_wheel",
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "escape"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 8.3
+      }
+    },
+    {
+      "meshName": "pallet_fork",
+      "nameZh": "擒縱叉",
+      "nameEn": "Pallet fork",
+      "description": "兩端的寶石（進瓦、出瓦）輪流卡住擒縱輪，叉口被擺輪上的衝擊釘撥動。擺輪每經過中心一次，擒縱叉就翻到另一邊，放行擒縱輪半個齒距。",
+      "meshesWith": [
+        "escape_wheel",
+        "balance"
+      ],
+      "motion": {
+        "type": "pallet",
+        "liftDeg": 10
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 10.2
+      }
+    },
+    {
+      "meshName": "balance",
+      "nameZh": "擺輪與游絲",
+      "nameEn": "Balance wheel & hairspring",
+      "description": "機芯的「心臟」。擺輪與游絲組成振盪器，以固定頻率來回擺動，決定走時快慢。此機芯每小時 21,600 次半擺，也就是每秒來回 3 次。",
+      "meshesWith": [
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "balance"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 12.7
+      }
+    },
+    {
+      "meshName": "barrel_bridge",
+      "nameZh": "發條盒夾板",
+      "nameEn": "Barrel bridge",
+      "description": "固定發條盒的上方夾板，上面裝著上鍊用的棘輪。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 16.6
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "train_bridge",
+      "nameZh": "輪系夾板",
+      "nameEn": "Train bridge",
+      "description": "固定二輪、三輪、四輪與擒縱輪上方軸承的夾板。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 15.3
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "pallet_bridge",
+      "nameZh": "擒縱叉夾板",
+      "nameEn": "Pallet bridge",
+      "description": "固定擒縱叉上方軸承的小夾板。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 14.0
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "balance_cock",
+      "nameZh": "擺輪夾板",
+      "nameEn": "Balance cock",
+      "description": "只在一端固定的懸臂夾板，支撐擺輪上方的軸承，通常也裝有調整快慢的機構。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 19.1
+      },
+      "transparentGroup": "plates"
+    }
+  ],
+  "watches": [
+    {
+      "brand": "NOMOS Glashütte",
+      "name": "Tangente 35",
+      "reference": "139",
+      "note": "35 mm 不鏽鋼錶殼、6 點鐘小秒針。",
+      "sources": [
+        {
+          "title": "Wempe：Tangente 139",
+          "url": "https://www.wempe.com/en-us/watches/nomos-glashuette/tangente/tangente-139"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOMOS Glashütte：Caliber Alpha",
+      "url": "https://nomos-glashuette.com/en-ch/caliber/alpha-alpha",
+      "note": "10½ 法分（23.3 mm）、高 2.6 mm、17 石、最多 43 h、手上鍊。"
+    },
+    {
+      "title": "MR PORTER：Tangente Ref. 139",
+      "url": "https://www.mrporter.com/en-us/mens/product/nomos-glashuette/luxury-watches/dress-watches/tangente-hand-wound-stainless-steel-ref-139/1647597336477236",
+      "note": "Alpha：43 h、21,600 vph。"
+    }
+  ]
+}

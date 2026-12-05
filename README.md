@@ -96,7 +96,7 @@ src/
 - `id`：小寫英數，機芯資料用它來指定品牌
 - `accent`：標誌圖塊外圈的顏色
 - `logo`（選填）：放在 `public/brands/` 的圖檔名稱（SVG 或 PNG，建議正方形、透明背景）。沒有提供時，會用品牌名稱自動產生文字標誌
-- `logoCredit`（選填）：標誌的出處，顯示在品牌頁上。目前 ETA、Seiko、Rolex、Omega、Vacheron Constantin、Patek Philippe、Audemars Piguet、Jaeger-LeCoultre 的標誌取自 Wikimedia Commons 上標為 Public domain（文字標誌不足以構成著作）的檔案；**商標權仍屬各品牌所有**，本專案只用於辨識品牌。Sellita、Miyota、A. Lange & Söhne、Grand Seiko、Tudor、IWC、Cartier、Zenith、Breitling、Panerai、Blancpain 用自動產生的文字標誌
+- `logoCredit`（選填）：標誌的出處，顯示在品牌頁上。目前 ETA、Seiko、Rolex、Omega、Vacheron Constantin、Patek Philippe、Audemars Piguet、Jaeger-LeCoultre 的標誌取自 Wikimedia Commons 上標為 Public domain（文字標誌不足以構成著作）的檔案；**商標權仍屬各品牌所有**，本專案只用於辨識品牌。Sellita、Miyota、A. Lange & Söhne、Grand Seiko、Tudor、IWC、Cartier、Zenith、Breitling、Panerai、Blancpain、Hamilton、Longines、NOMOS、Tissot 用自動產生的文字標誌
 - 品牌的順序就是首頁顯示的順序
 
 ## 新增一款機芯
@@ -347,6 +347,12 @@ npm run dev
 | Seiko | 6R35 | 自動 | 27.4 mm | 21,600 vph |
 | Panerai | P.9010 | 自動 | 31.0 mm | 28,800 vph |
 | Blancpain | 1315 | 自動 | 30.6 mm | 28,800 vph |
+| Hamilton | H-10 | 自動 | 25.6 mm | 21,600 vph |
+| Longines | L888.5 | 自動 | 25.6 mm | 25,200 vph |
+| NOMOS Glashütte | Alpha | 手上鍊 | 23.3 mm | 21,600 vph |
+| Patek Philippe | 26-330 S C | 自動 | 27.0 mm | 28,800 vph |
+| Audemars Piguet | 4302 | 自動 | 32.0 mm | 28,800 vph |
+| Tissot | Powermatic 80（C07.111） | 自動 | 25.6 mm | 21,600 vph |
 
 規格數字都附有來源（見各 `data.json` 的 `sources`），來源之間不一致的地方記在 `specNotes`。
 

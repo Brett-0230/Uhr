@@ -39,6 +39,12 @@ export const MODEL_CONFIGS: ModelConfig[] = [
   { id: 'seiko-6r35', diameterMm: 27.4, rotationDeg: -95, automatic: true },
   { id: 'panerai-p9010', diameterMm: 31.0, rotationDeg: 130, automatic: true },
   { id: 'blancpain-1315', diameterMm: 30.6, rotationDeg: -140, automatic: true },
+  { id: 'hamilton-h10', diameterMm: 25.6, rotationDeg: 15, automatic: true },
+  { id: 'longines-l888', diameterMm: 25.6, rotationDeg: -20, automatic: true },
+  { id: 'nomos-alpha', diameterMm: 23.3, rotationDeg: 100 },
+  { id: 'patek-26-330sc', diameterMm: 27.0, rotationDeg: -60, automatic: true },
+  { id: 'ap-4302', diameterMm: 32.0, rotationDeg: 155, automatic: true },
+  { id: 'tissot-powermatic80', diameterMm: 25.6, rotationDeg: -170, automatic: true },
 ];
 
 const only = process.argv[2];

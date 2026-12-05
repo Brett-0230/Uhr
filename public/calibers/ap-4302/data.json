@@ -1,0 +1,368 @@
+{
+  "id": "ap-4302",
+  "brand": "audemars-piguet",
+  "specs": {
+    "name": "Audemars Piguet 4302",
+    "manufacturer": "Audemars Piguet",
+    "type": "automatic",
+    "diameterMm": 32.0,
+    "thicknessMm": 4.9,
+    "jewels": 32,
+    "frequencyVph": 28800,
+    "powerReserveH": 70
+  },
+  "specNotes": {
+    "diameterMm": "原廠標示的總直徑。"
+  },
+  "summary": "愛彼的新一代自製自動上鍊機芯，約 70 小時動力儲存、257 個零件，用於 Code 11.59 與 41 mm Royal Oak 15510 等三針日曆款。",
+  "modelNote": "目前的 3D 模型是程式產生的通用示意模型：零件種類與大小比例供理解結構，輪系位置並非此型號的實際佈局。",
+  "parts": [
+    {
+      "meshName": "main_plate",
+      "nameZh": "主夾板",
+      "nameEn": "Main plate",
+      "description": "機芯的底座，輪系的下方軸承（寶石）都裝在主夾板上，錶盤固定在它的另一面。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance": 7.0
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "barrel",
+      "nameZh": "發條盒",
+      "nameEn": "Mainspring barrel",
+      "description": "內藏發條，是整個機芯的動力來源。自動盤轉動或轉動錶冠都會把發條捲緊；發條釋放時帶動發條盒外圈的齒輪緩慢轉動，把能量送進輪系。",
+      "teeth": {
+        "wheel": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "發條盒齒數"
+      ],
+      "meshesWith": [
+        "center_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          -0.15,
+          1,
+          -0.1
+        ],
+        "distance": 12.2
+      }
+    },
+    {
+      "meshName": "center_wheel",
+      "nameZh": "二輪（中心輪）",
+      "nameEn": "Center wheel",
+      "description": "每小時轉一圈，帶動分針。它的小齒被發條盒帶動，大齒輪再推動三輪。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "barrel",
+      "meshesWith": [
+        "barrel",
+        "third_wheel"
+      ],
+      "motion": {
+        "type": "rotate",
+        "referenceRpm": 0.016666666666666666,
+        "referenceNote": "中心輪帶動分針，依設計每小時 1 轉。"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 3.5
+      }
+    },
+    {
+      "meshName": "third_wheel",
+      "nameZh": "三輪",
+      "nameEn": "Third wheel",
+      "description": "中心輪與四輪之間的過渡輪，負責把轉速再提高。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "center_wheel",
+      "meshesWith": [
+        "center_wheel",
+        "fourth_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          0.1,
+          1,
+          -0.1
+        ],
+        "distance": 8.7
+      }
+    },
+    {
+      "meshName": "fourth_wheel",
+      "nameZh": "四輪（秒輪）",
+      "nameEn": "Fourth wheel",
+      "description": "每分鐘轉一圈，延伸的軸帶動中央秒針。它的大齒輪推動擒縱輪的小齒。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "third_wheel",
+      "meshesWith": [
+        "third_wheel",
+        "escape_wheel"
+      ],
+      "motion": {
+        "type": "rotate",
+        "referenceRpm": 1,
+        "referenceNote": "四輪帶動秒針，依設計每分鐘 1 轉。"
+      },
+      "explode": {
+        "direction": [
+          0.15,
+          1,
+          0
+        ],
+        "distance": 6.1
+      }
+    },
+    {
+      "meshName": "escape_wheel",
+      "nameZh": "擒縱輪",
+      "nameEn": "Escape wheel",
+      "description": "輪系的最後一個齒輪。它被擒縱叉一次放行半個齒距，把連續的轉動變成一跳一跳的前進，同時每次推擒縱叉一下，補充擺輪損失的能量。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。（齒數未知時無法計算轉速，動畫中不轉動。）",
+      "todo": [
+        "擒縱輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "fourth_wheel",
+      "meshesWith": [
+        "fourth_wheel",
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "escape"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 11.4
+      }
+    },
+    {
+      "meshName": "pallet_fork",
+      "nameZh": "擒縱叉",
+      "nameEn": "Pallet fork",
+      "description": "兩端的寶石（進瓦、出瓦）輪流卡住擒縱輪，叉口被擺輪上的衝擊釘撥動。擺輪每經過中心一次，擒縱叉就翻到另一邊，放行擒縱輪半個齒距。",
+      "meshesWith": [
+        "escape_wheel",
+        "balance"
+      ],
+      "motion": {
+        "type": "pallet",
+        "liftDeg": 10
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 14.0
+      }
+    },
+    {
+      "meshName": "balance",
+      "nameZh": "擺輪與游絲",
+      "nameEn": "Balance wheel & hairspring",
+      "description": "機芯的「心臟」。擺輪與游絲組成振盪器，以固定頻率來回擺動，決定走時快慢。此機芯每小時 28,800 次半擺，也就是每秒來回 4 次。",
+      "meshesWith": [
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "balance"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 17.5
+      }
+    },
+    {
+      "meshName": "barrel_bridge",
+      "nameZh": "發條盒夾板",
+      "nameEn": "Barrel bridge",
+      "description": "固定發條盒的上方夾板，上面裝著上鍊用的棘輪。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 22.7
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "train_bridge",
+      "nameZh": "輪系夾板",
+      "nameEn": "Train bridge",
+      "description": "固定二輪、三輪、四輪與擒縱輪上方軸承的夾板。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 21.0
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "pallet_bridge",
+      "nameZh": "擒縱叉夾板",
+      "nameEn": "Pallet bridge",
+      "description": "固定擒縱叉上方軸承的小夾板。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 19.2
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "balance_cock",
+      "nameZh": "擺輪夾板",
+      "nameEn": "Balance cock",
+      "description": "只在一端固定的懸臂夾板，支撐擺輪上方的軸承，通常也裝有調整快慢的機構。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 26.2
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "rotor",
+      "nameZh": "自動盤",
+      "nameEn": "Oscillating weight (rotor)",
+      "description": "半圓形的偏心重錘，手腕擺動時繞中心轉動，透過自動上鍊輪系把發條捲緊。示意模型省略了自動上鍊輪系；運轉動畫中的擺動只是示意，實際由手腕動作帶動。",
+      "motion": {
+        "type": "rotor"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 35.0
+      },
+      "transparentGroup": "rotor"
+    }
+  ],
+  "watches": [
+    {
+      "brand": "Audemars Piguet",
+      "name": "Code 11.59 自動上鍊 41 mm",
+      "reference": "15210BC.OO.A002CR.01",
+      "note": "白金錶殼。",
+      "sources": [
+        {
+          "title": "Audemars Piguet：15210BC.OO.A002CR.01",
+          "url": "https://www.audemarspiguet.com/en/watch-collection/code1159byap/15210BC.OO.A002CR.01"
+        }
+      ]
+    },
+    {
+      "brand": "Audemars Piguet",
+      "name": "Royal Oak 自動上鍊 41 mm",
+      "reference": "15510ST.OO.1320ST.07",
+      "sources": [
+        {
+          "title": "Audemars Piguet：15510ST.OO.1320ST.07",
+          "url": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/15510ST.OO.1320ST.07"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Audemars Piguet：Code 11.59 15210BC.OO.A002CR.01",
+      "url": "https://www.audemarspiguet.com/en/watch-collection/code1159byap/15210BC.OO.A002CR.01",
+      "note": "Calibre 4302：時、分、中央秒針、日期，32 石，自動上鍊，70 h。"
+    },
+    {
+      "title": "Audemars Piguet：Royal Oak 15510ST.OO.1320ST.07",
+      "url": "https://www.audemarspiguet.com/en/watch-collection/royal-oak/15510ST.OO.1320ST.07",
+      "note": "機芯厚 4.9 mm、總直徑 32 mm。"
+    },
+    {
+      "title": "Caliber Corner：AP 4302",
+      "url": "https://calibercorner.com/audemars-piguet-caliber-4302",
+      "note": "高 4.9 mm、257 個零件。"
+    }
+  ]
+}

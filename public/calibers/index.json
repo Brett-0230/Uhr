@@ -238,5 +238,65 @@
     "diameterMm": 30.6,
     "frequencyVph": 28800,
     "summary": "寶珀的自動上鍊機芯，三個發條盒提供 5 天動力儲存，用於 Fifty Fathoms 五十噚潛水錶。"
+  },
+  {
+    "id": "hamilton-h10",
+    "brand": "hamilton",
+    "name": "Hamilton H-10",
+    "manufacturer": "Hamilton（ETA）",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 21600,
+    "summary": "漢米爾頓版本的 ETA C07.611：21,600 vph、80 小時動力儲存，搭配抗磁的 Nivachron 游絲，用於 Khaki Field 等錶款。"
+  },
+  {
+    "id": "longines-l888",
+    "brand": "longines",
+    "name": "Longines L888.5",
+    "manufacturer": "Longines（ETA）",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 25200,
+    "summary": "浪琴專用、以 ETA A31.L11 為基礎的自動上鍊機芯，矽游絲、約 72 小時動力儲存，用於 Master Collection、HydroConquest 等系列。"
+  },
+  {
+    "id": "nomos-alpha",
+    "brand": "nomos",
+    "name": "NOMOS Alpha",
+    "manufacturer": "NOMOS Glashütte",
+    "type": "manual",
+    "diameterMm": 23.3,
+    "frequencyVph": 21600,
+    "summary": "NOMOS 自製的小型手上鍊機芯，高度只有 2.6 mm，用於 Tangente 等經典款。"
+  },
+  {
+    "id": "patek-26-330sc",
+    "brand": "patek-philippe",
+    "name": "Patek Philippe 26-330 S C",
+    "manufacturer": "Patek Philippe",
+    "type": "automatic",
+    "diameterMm": 27.0,
+    "frequencyVph": 28800,
+    "summary": "百達翡麗 2019 年推出、接替 324 S C 的自動上鍊機芯，帶中央秒針與日期，用於 Nautilus 5811 等錶款。"
+  },
+  {
+    "id": "ap-4302",
+    "brand": "audemars-piguet",
+    "name": "Audemars Piguet 4302",
+    "manufacturer": "Audemars Piguet",
+    "type": "automatic",
+    "diameterMm": 32.0,
+    "frequencyVph": 28800,
+    "summary": "愛彼的新一代自製自動上鍊機芯，約 70 小時動力儲存、257 個零件，用於 Code 11.59 與 41 mm Royal Oak 15510 等三針日曆款。"
+  },
+  {
+    "id": "tissot-powermatic80",
+    "brand": "tissot",
+    "name": "Tissot Powermatic 80（C07.111）",
+    "manufacturer": "Tissot（ETA）",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 21600,
+    "summary": "以 ETA 2824-2 為基礎改良的自動上鍊機芯：21,600 vph、80 小時動力儲存，是天梭平價機械錶的主力機芯。"
   }
 ]

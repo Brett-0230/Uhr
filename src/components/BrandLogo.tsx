@@ -12,7 +12,7 @@ export function BrandLogo({ brand, size = 'md' }: { brand: Brand; size?: 'md' | 
   const [wide, setWide] = useState(false);
   // 文字標誌依最長的單字縮小字級，避免超出圓框
   const longestWord = Math.max(...brand.name.split(/\s+/).map((w) => w.length));
-  const long = brand.name.length > 10 || longestWord > 8;
+  const long = brand.name.length > 10 || longestWord > 7;
   const xlong = longestWord > 10;
   return (
     <div

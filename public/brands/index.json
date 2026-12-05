@@ -215,5 +215,40 @@
     "founded": 1735,
     "description": "以「最古老的錶廠品牌」自居的瑞士製錶品牌，1953 年推出的 Fifty Fathoms 是現代潛水錶的先驅之一。",
     "accent": "#1c3f73"
+  },
+  {
+    "id": "hamilton",
+    "name": "Hamilton",
+    "nameZh": "漢米爾頓",
+    "country": "瑞士（源自美國）",
+    "founded": 1892,
+    "description": "創立於美國賓州蘭開斯特的鐵路錶品牌，現屬 Swatch 集團、在瑞士製造，以 Khaki 軍錶系列聞名。",
+    "accent": "#5a6b3a"
+  },
+  {
+    "id": "longines",
+    "name": "Longines",
+    "nameZh": "浪琴",
+    "country": "瑞士",
+    "founded": 1832,
+    "description": "創立於聖伊米耶（Saint-Imier）的製錶品牌，以優雅的正裝錶與運動計時傳統聞名，現屬 Swatch 集團。",
+    "accent": "#2e5c8a"
+  },
+  {
+    "id": "nomos",
+    "name": "NOMOS Glashütte",
+    "country": "德國",
+    "founded": 1990,
+    "description": "兩德統一後在格拉蘇蒂（Glashütte）創立的品牌，以包浩斯風格的簡潔錶盤與自製機芯聞名。",
+    "accent": "#c0392b"
+  },
+  {
+    "id": "tissot",
+    "name": "Tissot",
+    "nameZh": "天梭",
+    "country": "瑞士",
+    "founded": 1853,
+    "description": "創立於力洛克（Le Locle）的製錶品牌，現屬 Swatch 集團，以平價的瑞士機械錶與 Powermatic 80 機芯聞名。",
+    "accent": "#b5121b"
   }
 ]

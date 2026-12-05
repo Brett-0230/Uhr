@@ -358,5 +358,65 @@
     "diameterMm": 26.0,
     "frequencyVph": 21600,
     "summary": "Miyota 的入門自動上鍊機芯，日差 −20～+40 秒，常見於平價機械錶。"
+  },
+  {
+    "id": "rolex-3230",
+    "brand": "rolex",
+    "name": "Rolex 3230",
+    "manufacturer": "Rolex",
+    "type": "automatic",
+    "diameterMm": 28.5,
+    "frequencyVph": 28800,
+    "summary": "3235 的無日期版本，只顯示時、分、秒，約 70 小時動力儲存，用於 Oyster Perpetual、無日曆 Submariner 等型號。"
+  },
+  {
+    "id": "omega-8900",
+    "brand": "omega",
+    "name": "Omega 8900",
+    "manufacturer": "Omega",
+    "type": "automatic",
+    "diameterMm": 29.0,
+    "frequencyVph": 25200,
+    "summary": "歐米茄 2015 年推出、接替 8500 的同軸擒縱自動上鍊機芯，雙發條盒、時針可單獨調整，也是歐米茄第一款通過 METAS 認證的機芯。"
+  },
+  {
+    "id": "eta-2834",
+    "brand": "eta",
+    "name": "ETA 2834-2",
+    "manufacturer": "ETA",
+    "type": "automatic",
+    "diameterMm": 29.0,
+    "frequencyVph": 28800,
+    "summary": "ETA 的星期日曆（Day-Date）自動上鍊機芯，日期加上外圈的星期顯示，常見於 Hamilton、Tissot、Certina 等品牌的 Day-Date 錶款。"
+  },
+  {
+    "id": "sellita-sw500",
+    "brand": "sellita",
+    "name": "Sellita SW500",
+    "manufacturer": "Sellita",
+    "type": "automatic",
+    "diameterMm": 30.0,
+    "frequencyVph": 28800,
+    "summary": "Sellita 的自動上鍊計時機芯，與 Valjoux 7750 尺寸相同，有 30 分鐘與 12 小時計時盤。"
+  },
+  {
+    "id": "gs-9s85",
+    "brand": "grand-seiko",
+    "name": "Grand Seiko 9S85",
+    "manufacturer": "Grand Seiko（Seiko）",
+    "type": "automatic",
+    "diameterMm": 28.4,
+    "frequencyVph": 36000,
+    "summary": "Grand Seiko 的高振頻自動上鍊機芯，36,000 vph、約 55 小時動力儲存，日差 +5～−3 秒，帶日期與停秒功能。"
+  },
+  {
+    "id": "tudor-mt5402",
+    "brand": "tudor",
+    "name": "Tudor MT5402",
+    "manufacturer": "Tudor",
+    "type": "automatic",
+    "diameterMm": 26.0,
+    "frequencyVph": 28800,
+    "summary": "帝舵為中型錶款設計的自動上鍊機芯，COSC 認證、矽游絲、約 70 小時動力儲存，2018 年隨 39 mm 的 Black Bay Fifty-Eight 推出；新款 Black Bay 58 已改用 MT5400-U。"
   }
 ]

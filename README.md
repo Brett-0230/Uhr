@@ -359,6 +359,12 @@ npm run dev
 | ETA | 2892-A2 | 自動 | 25.6 mm | 28,800 vph |
 | Sellita | SW300-1 | 自動 | 25.6 mm | 28,800 vph |
 | Miyota | 8215 | 自動 | 26.0 mm | 21,600 vph |
+| Rolex | 3230 | 自動 | 28.5 mm | 28,800 vph |
+| Omega | 8900 | 自動 | 29.0 mm | 25,200 vph |
+| ETA | 2834-2 | 自動 | 29.0 mm | 28,800 vph |
+| Sellita | SW500 | 自動（計時） | 30.0 mm | 28,800 vph |
+| Grand Seiko | 9S85 | 自動 | 28.4 mm | 36,000 vph |
+| Tudor | MT5402 | 自動 | 26.0 mm | 28,800 vph |
 
 規格數字都附有來源（見各 `data.json` 的 `sources`），來源之間不一致的地方記在 `specNotes`。
 

@@ -1,0 +1,356 @@
+{
+  "id": "gs-9sa5",
+  "brand": "grand-seiko",
+  "specs": {
+    "name": "Grand Seiko 9SA5",
+    "manufacturer": "Grand Seiko（Seiko）",
+    "type": "automatic",
+    "diameterMm": 31.6,
+    "thicknessMm": 5.18,
+    "jewels": 47,
+    "frequencyVph": 36000,
+    "powerReserveH": 80
+  },
+  "specNotes": {
+    "frequencyVph": "36,000 vph（5 Hz）高振頻。",
+    "thicknessMm": "原廠說明比前代高振頻機芯薄約 15%。"
+  },
+  "summary": "Grand Seiko 2020 年推出的新一代高振頻自動上鍊機芯：36,000 vph 與 80 小時動力儲存兼得，日期瞬跳，用於 Evolution 9 系列的 SLGH005「白樺」。",
+  "modelNote": "目前的 3D 模型是程式產生的通用示意模型：零件種類與大小比例供理解結構，輪系位置並非此型號的實際佈局。",
+  "parts": [
+    {
+      "meshName": "main_plate",
+      "nameZh": "主夾板",
+      "nameEn": "Main plate",
+      "description": "機芯的底座，輪系的下方軸承（寶石）都裝在主夾板上，錶盤固定在它的另一面。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "distance": 6.9
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "barrel",
+      "nameZh": "發條盒",
+      "nameEn": "Mainspring barrel",
+      "description": "內藏發條，是整個機芯的動力來源。自動盤轉動或轉動錶冠都會把發條捲緊；發條釋放時帶動發條盒外圈的齒輪緩慢轉動，把能量送進輪系。",
+      "teeth": {
+        "wheel": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "發條盒齒數"
+      ],
+      "meshesWith": [
+        "center_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          -0.15,
+          1,
+          -0.1
+        ],
+        "distance": 12.1
+      }
+    },
+    {
+      "meshName": "center_wheel",
+      "nameZh": "二輪（中心輪）",
+      "nameEn": "Center wheel",
+      "description": "每小時轉一圈，帶動分針。它的小齒被發條盒帶動，大齒輪再推動三輪。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "barrel",
+      "meshesWith": [
+        "barrel",
+        "third_wheel"
+      ],
+      "motion": {
+        "type": "rotate",
+        "referenceRpm": 0.016666666666666666,
+        "referenceNote": "中心輪帶動分針，依設計每小時 1 轉。"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 3.5
+      }
+    },
+    {
+      "meshName": "third_wheel",
+      "nameZh": "三輪",
+      "nameEn": "Third wheel",
+      "description": "中心輪與四輪之間的過渡輪，負責把轉速再提高。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "center_wheel",
+      "meshesWith": [
+        "center_wheel",
+        "fourth_wheel"
+      ],
+      "motion": {
+        "type": "rotate"
+      },
+      "explode": {
+        "direction": [
+          0.1,
+          1,
+          -0.1
+        ],
+        "distance": 8.6
+      }
+    },
+    {
+      "meshName": "fourth_wheel",
+      "nameZh": "四輪（秒輪）",
+      "nameEn": "Fourth wheel",
+      "description": "每分鐘轉一圈，延伸的軸帶動中央秒針。它的大齒輪推動擒縱輪的小齒。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。",
+      "todo": [
+        "大齒輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "third_wheel",
+      "meshesWith": [
+        "third_wheel",
+        "escape_wheel"
+      ],
+      "motion": {
+        "type": "rotate",
+        "referenceRpm": 1,
+        "referenceNote": "四輪帶動秒針，依設計每分鐘 1 轉。"
+      },
+      "explode": {
+        "direction": [
+          0.15,
+          1,
+          0
+        ],
+        "distance": 6.0
+      }
+    },
+    {
+      "meshName": "escape_wheel",
+      "nameZh": "擒縱輪",
+      "nameEn": "Escape wheel",
+      "description": "輪系的最後一個齒輪。它被擒縱叉一次放行半個齒距，把連續的轉動變成一跳一跳的前進，同時每次推擒縱叉一下，補充擺輪損失的能量。",
+      "teeth": {
+        "wheel": null,
+        "pinion": null
+      },
+      "teethNote": "TODO：此型號的齒數尚未找到可靠出處。（齒數未知時無法計算轉速，動畫中不轉動。）",
+      "todo": [
+        "擒縱輪齒數",
+        "小齒齒數"
+      ],
+      "drivenBy": "fourth_wheel",
+      "meshesWith": [
+        "fourth_wheel",
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "escape"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 11.2
+      }
+    },
+    {
+      "meshName": "pallet_fork",
+      "nameZh": "擒縱叉",
+      "nameEn": "Pallet fork",
+      "description": "兩端的寶石（進瓦、出瓦）輪流卡住擒縱輪，叉口被擺輪上的衝擊釘撥動。擺輪每經過中心一次，擒縱叉就翻到另一邊，放行擒縱輪半個齒距。",
+      "meshesWith": [
+        "escape_wheel",
+        "balance"
+      ],
+      "motion": {
+        "type": "pallet",
+        "liftDeg": 10
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 13.8
+      }
+    },
+    {
+      "meshName": "balance",
+      "nameZh": "擺輪與游絲",
+      "nameEn": "Balance wheel & hairspring",
+      "description": "機芯的「心臟」。擺輪與游絲組成振盪器，以固定頻率來回擺動，決定走時快慢。此機芯每小時 36,000 次半擺，也就是每秒來回 5 次。",
+      "meshesWith": [
+        "pallet_fork"
+      ],
+      "motion": {
+        "type": "balance"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 17.3
+      }
+    },
+    {
+      "meshName": "barrel_bridge",
+      "nameZh": "發條盒夾板",
+      "nameEn": "Barrel bridge",
+      "description": "固定發條盒的上方夾板，上面裝著上鍊用的棘輪。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 22.4
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "train_bridge",
+      "nameZh": "輪系夾板",
+      "nameEn": "Train bridge",
+      "description": "固定二輪、三輪、四輪與擒縱輪上方軸承的夾板。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 20.7
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "pallet_bridge",
+      "nameZh": "擒縱叉夾板",
+      "nameEn": "Pallet bridge",
+      "description": "固定擒縱叉上方軸承的小夾板。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 19.0
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "balance_cock",
+      "nameZh": "擺輪夾板",
+      "nameEn": "Balance cock",
+      "description": "只在一端固定的懸臂夾板，支撐擺輪上方的軸承，通常也裝有調整快慢的機構。",
+      "motion": {
+        "type": "static"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 25.9
+      },
+      "transparentGroup": "plates"
+    },
+    {
+      "meshName": "rotor",
+      "nameZh": "自動盤",
+      "nameEn": "Oscillating weight (rotor)",
+      "description": "半圓形的偏心重錘，手腕擺動時繞中心轉動，透過自動上鍊輪系把發條捲緊。示意模型省略了自動上鍊輪系；運轉動畫中的擺動只是示意，實際由手腕動作帶動。",
+      "motion": {
+        "type": "rotor"
+      },
+      "explode": {
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "distance": 34.5
+      },
+      "transparentGroup": "rotor"
+    }
+  ],
+  "watches": [
+    {
+      "brand": "Grand Seiko",
+      "name": "Evolution 9 Collection「白樺」",
+      "reference": "SLGH005",
+      "note": "首款常規生產的 9SA5 錶款。",
+      "sources": [
+        {
+          "title": "Grand Seiko：SLGH005",
+          "url": "https://www.grand-seiko.com/be-en/collections/slgh005g"
+        },
+        {
+          "title": "WatchTime：Grand Seiko SLGH005",
+          "url": "https://www.watchtime.com/?p=134260"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Grand Seiko：2020 年 3 月 5 日新聞稿",
+      "url": "https://www.grand-seiko.com/uk-en/news/pressrelease/20200305-12",
+      "note": "9SA5：直徑 31.6 mm、厚 5.18 mm、47 石、36,000 vph、80 h、日期瞬跳。"
+    },
+    {
+      "title": "Grand Seiko：Caliber 9SA5",
+      "url": "https://www.grand-seiko.com/uk-en/about/movement/mechanical/9sa5"
+    }
+  ]
+}

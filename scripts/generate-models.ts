@@ -45,6 +45,12 @@ export const MODEL_CONFIGS: ModelConfig[] = [
   { id: 'patek-26-330sc', diameterMm: 27.0, rotationDeg: -60, automatic: true },
   { id: 'ap-4302', diameterMm: 32.0, rotationDeg: 155, automatic: true },
   { id: 'tissot-powermatic80', diameterMm: 25.6, rotationDeg: -170, automatic: true },
+  { id: 'rolex-4130', diameterMm: 30.5, rotationDeg: 60, automatic: true },
+  { id: 'omega-3861', diameterMm: 27.0, rotationDeg: -125 },
+  { id: 'gs-9sa5', diameterMm: 31.6, rotationDeg: 190, automatic: true },
+  { id: 'eta-2892', diameterMm: 25.6, rotationDeg: 35, automatic: true },
+  { id: 'sellita-sw300', diameterMm: 25.6, rotationDeg: -80, automatic: true },
+  { id: 'miyota-8215', diameterMm: 26.0, rotationDeg: 110, automatic: true },
 ];
 
 const only = process.argv[2];

@@ -353,6 +353,12 @@ npm run dev
 | Patek Philippe | 26-330 S C | 自動 | 27.0 mm | 28,800 vph |
 | Audemars Piguet | 4302 | 自動 | 32.0 mm | 28,800 vph |
 | Tissot | Powermatic 80（C07.111） | 自動 | 25.6 mm | 21,600 vph |
+| Rolex | 4130 | 自動（計時） | 30.5 mm | 28,800 vph |
+| Omega | 3861 | 手上鍊（計時） | 27.0 mm | 21,600 vph |
+| Grand Seiko | 9SA5 | 自動 | 31.6 mm | 36,000 vph |
+| ETA | 2892-A2 | 自動 | 25.6 mm | 28,800 vph |
+| Sellita | SW300-1 | 自動 | 25.6 mm | 28,800 vph |
+| Miyota | 8215 | 自動 | 26.0 mm | 21,600 vph |
 
 規格數字都附有來源（見各 `data.json` 的 `sources`），來源之間不一致的地方記在 `specNotes`。
 

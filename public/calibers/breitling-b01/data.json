@@ -15,7 +15,7 @@
     "diameterMm": "The Naked Watchmaker 拆解文章的數值，未找到百年靈原廠技術表。",
     "thicknessMm": "含自動盤的總厚度（The Naked Watchmaker）。"
   },
-  "summary": "百年靈自製的自動上鍊計時機芯，導柱輪與垂直離合、COSC 認證，2009 年起用於 Navitimer。示意模型只包含基本走時輪系，計時機構尚未建模。",
+  "summary": "百年靈自製的自動上鍊計時機芯，COSC 認證，2009 年起用於 Navitimer。示意模型只包含基本走時輪系，計時機構尚未建模。",
   "modelNote": "目前的 3D 模型是程式產生的通用示意模型：零件種類與大小比例供理解結構，輪系位置並非此型號的實際佈局。",
   "parts": [
     {

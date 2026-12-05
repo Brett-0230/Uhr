@@ -177,7 +177,7 @@
     "type": "automatic",
     "diameterMm": 30.0,
     "frequencyVph": 28800,
-    "summary": "百年靈自製的自動上鍊計時機芯，導柱輪與垂直離合、COSC 認證，2009 年起用於 Navitimer。"
+    "summary": "百年靈自製的自動上鍊計時機芯，COSC 認證，2009 年起用於 Navitimer。"
   },
   {
     "id": "rolex-3235",
@@ -298,5 +298,65 @@
     "diameterMm": 25.6,
     "frequencyVph": 21600,
     "summary": "以 ETA 2824-2 為基礎改良的自動上鍊機芯：21,600 vph、80 小時動力儲存，是天梭平價機械錶的主力機芯。"
+  },
+  {
+    "id": "rolex-4130",
+    "brand": "rolex",
+    "name": "Rolex 4130",
+    "manufacturer": "Rolex",
+    "type": "automatic",
+    "diameterMm": 30.5,
+    "frequencyVph": 28800,
+    "summary": "勞力士 2000 年推出的自製自動上鍊計時機芯，約 72 小時動力儲存，用於 Cosmograph Daytona 116500 等型號；後繼為加入 Chronergy 擒縱的 4131。"
+  },
+  {
+    "id": "omega-3861",
+    "brand": "omega",
+    "name": "Omega 3861",
+    "manufacturer": "Omega",
+    "type": "manual",
+    "diameterMm": 27.0,
+    "frequencyVph": 21600,
+    "summary": "1861 的後繼機芯，2021 年起用於 Speedmaster Moonwatch：手上鍊計時、同軸擒縱，通過 METAS 大師天文台認證，基礎架構源自 Lemania 1873。"
+  },
+  {
+    "id": "gs-9sa5",
+    "brand": "grand-seiko",
+    "name": "Grand Seiko 9SA5",
+    "manufacturer": "Grand Seiko（Seiko）",
+    "type": "automatic",
+    "diameterMm": 31.6,
+    "frequencyVph": 36000,
+    "summary": "Grand Seiko 2020 年推出的新一代高振頻自動上鍊機芯：36,000 vph 與 80 小時動力儲存兼得，日期瞬跳，用於 Evolution 9 系列的 SLGH005「白樺」。"
+  },
+  {
+    "id": "eta-2892",
+    "brand": "eta",
+    "name": "ETA 2892-A2",
+    "manufacturer": "ETA",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "ETA 以薄著稱的高階自動上鍊機芯，厚度只有 3.6 mm。"
+  },
+  {
+    "id": "sellita-sw300",
+    "brand": "sellita",
+    "name": "Sellita SW300-1",
+    "manufacturer": "Sellita",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "Sellita 與 ETA 2892-A2 規格相容的薄型自動上鍊機芯，常作為 2892 的替代選擇。"
+  },
+  {
+    "id": "miyota-8215",
+    "brand": "miyota",
+    "name": "Miyota 8215",
+    "manufacturer": "Miyota（Citizen）",
+    "type": "automatic",
+    "diameterMm": 26.0,
+    "frequencyVph": 21600,
+    "summary": "Miyota 的入門自動上鍊機芯，日差 −20～+40 秒，常見於平價機械錶。"
   }
 ]

@@ -370,6 +370,26 @@ npm run dev
 | Omega | 9900 | 自動（計時） | 32.5 mm | 28,800 vph |
 | Miyota | 9039 | 自動 | 26.0 mm | 28,800 vph |
 | ETA | 2671 | 自動 | 17.2 mm | 28,800 vph |
+| ETA | 2801-2 | 手動 | 25.6 mm | 28,800 vph |
+| ETA | 2804-2 | 手動 | 25.6 mm | 28,800 vph |
+| ETA | 2000-1 | 自動 | 19.4 mm | 28,800 vph |
+| ETA | 2893-2 | 自動 | 25.6 mm | 28,800 vph |
+| ETA | 2895-2 | 自動 | 25.6 mm | 28,800 vph |
+| Sellita | SW220-1 | 自動 | 25.6 mm | 28,800 vph |
+| Sellita | SW260-1 | 自動 | 25.6 mm | 28,800 vph |
+| Seiko | 7S26 | 自動 | 27.4 mm | 21,600 vph |
+| Seiko | 6R15 | 自動 | 27.4 mm | 21,600 vph |
+| Seiko | NH36A | 自動 | 27.4 mm | 21,600 vph |
+| Seiko | 4R35 | 自動 | 27.4 mm | 21,600 vph |
+| Miyota | 8205 | 自動 | 26.0 mm | 21,600 vph |
+| Miyota | 90S5 | 自動 | 26.0 mm | 28,800 vph |
+| Rolex | 3285 | 自動 | 28.5 mm | 28,800 vph |
+| Patek Philippe | 240 | 自動（微型自動盤） | 27.5 mm | 21,600 vph |
+| Zenith | Elite 670 | 自動 | 25.6 mm | 28,800 vph |
+| NOMOS | DUW 3001 | 自動 | 28.8 mm | 21,600 vph |
+| Cartier | 1904-PS MC | 自動 | 25.6 mm | 28,800 vph |
+| Tudor | MT5612 | 自動 | 31.8 mm | 28,800 vph |
+| Panerai | P.6000 | 手動 | 34.97 mm | 21,600 vph |
 
 規格數字都附有來源（見各 `data.json` 的 `sources`），來源之間不一致的地方記在 `specNotes`。
 

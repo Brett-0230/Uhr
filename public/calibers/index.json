@@ -468,5 +468,205 @@
     "diameterMm": 17.2,
     "frequencyVph": 28800,
     "summary": "ETA 的小型自動上鍊機芯，直徑只有 17.2 mm，常用於女錶。"
+  },
+  {
+    "id": "eta-2801",
+    "brand": "eta",
+    "name": "ETA 2801-2",
+    "manufacturer": "ETA",
+    "type": "manual",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "ETA 2824 家族的手上鍊版本，只有時、分與中央秒針，厚度 3.35 mm。"
+  },
+  {
+    "id": "eta-2804",
+    "brand": "eta",
+    "name": "ETA 2804-2",
+    "manufacturer": "ETA",
+    "type": "manual",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "以 2801-2 為基礎、加上日期的手上鍊機芯，可視為 2824-2 的手上鍊版本。"
+  },
+  {
+    "id": "eta-2000",
+    "brand": "eta",
+    "name": "ETA 2000-1",
+    "manufacturer": "ETA",
+    "type": "automatic",
+    "diameterMm": 19.4,
+    "frequencyVph": 28800,
+    "summary": "ETA 的小型自動上鍊機芯，直徑 19.4 mm，可視為 2892-A2 的縮小版。"
+  },
+  {
+    "id": "eta-2893",
+    "brand": "eta",
+    "name": "ETA 2893-2",
+    "manufacturer": "ETA",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "以 2892-2 為基礎、加上 24 小時指針（第二時區）的 GMT 自動上鍊機芯，帶日期。"
+  },
+  {
+    "id": "eta-2895",
+    "brand": "eta",
+    "name": "ETA 2895-2",
+    "manufacturer": "ETA",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "ETA 的小秒針自動上鍊機芯，帶日期與停秒。"
+  },
+  {
+    "id": "sellita-sw220",
+    "brand": "sellita",
+    "name": "Sellita SW220-1",
+    "manufacturer": "Sellita",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "Sellita 的星期日曆自動上鍊機芯，以 SW200-1 為基礎，與 ETA 2836-2 規格相容。"
+  },
+  {
+    "id": "sellita-sw260",
+    "brand": "sellita",
+    "name": "Sellita SW260-1",
+    "manufacturer": "Sellita",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "Sellita 的小秒針自動上鍊機芯，小秒針距中心 6.4 mm，適合較小的錶盤（SW261-1 為 7.6 mm）。"
+  },
+  {
+    "id": "seiko-7s26",
+    "brand": "seiko",
+    "name": "Seiko 7S26",
+    "manufacturer": "Seiko",
+    "type": "automatic",
+    "diameterMm": 27.4,
+    "frequencyVph": 21600,
+    "summary": "精工 7S 系列的始祖自動上鍊機芯，不能手上鍊、不能停秒，長年用於 SKX007 等平價潛水錶。"
+  },
+  {
+    "id": "seiko-6r15",
+    "brand": "seiko",
+    "name": "Seiko 6R15",
+    "manufacturer": "Seiko",
+    "type": "automatic",
+    "diameterMm": 27.4,
+    "frequencyVph": 21600,
+    "summary": "精工 6R 系列的自動上鍊機芯，可手上鍊、停秒，約 50 小時動力儲存，是 6R35 的前代。"
+  },
+  {
+    "id": "seiko-nh36",
+    "brand": "seiko",
+    "name": "Seiko NH36A",
+    "manufacturer": "Seiko（SII／TMI）",
+    "type": "automatic",
+    "diameterMm": 27.4,
+    "frequencyVph": 21600,
+    "summary": "NH35A 加上星期顯示的版本，精工供應外部品牌使用，與精工自家的 4R36 基本相同。"
+  },
+  {
+    "id": "seiko-4r35",
+    "brand": "seiko",
+    "name": "Seiko 4R35",
+    "manufacturer": "Seiko",
+    "type": "automatic",
+    "diameterMm": 27.4,
+    "frequencyVph": 21600,
+    "summary": "精工自用的自動上鍊機芯，只顯示日期（4R36 多了星期），規格與供應外部品牌的 NH35 相同。"
+  },
+  {
+    "id": "miyota-8205",
+    "brand": "miyota",
+    "name": "Miyota 8205",
+    "manufacturer": "Miyota（Citizen）",
+    "type": "automatic",
+    "diameterMm": 26.0,
+    "frequencyVph": 21600,
+    "summary": "Miyota 8215 加上星期顯示的版本（星期與日期），日差 −20～+40 秒。"
+  },
+  {
+    "id": "miyota-90s5",
+    "brand": "miyota",
+    "name": "Miyota 90S5",
+    "manufacturer": "Miyota（Citizen）",
+    "type": "automatic",
+    "diameterMm": 26.0,
+    "frequencyVph": 28800,
+    "summary": "Miyota 9 系列的高階自動上鍊機芯，無日期，有裝飾面的版本，日差 −10～+30 秒。"
+  },
+  {
+    "id": "rolex-3285",
+    "brand": "rolex",
+    "name": "Rolex 3285",
+    "manufacturer": "Rolex",
+    "type": "automatic",
+    "diameterMm": 28.5,
+    "frequencyVph": 28800,
+    "summary": "勞力士 2018 年推出的 GMT 自動上鍊機芯，可單獨調整的 24 小時指針、Chronergy 擒縱，約 70 小時動力儲存，接替 3186 用於 GMT-Master II。"
+  },
+  {
+    "id": "patek-240",
+    "brand": "patek-philippe",
+    "name": "Patek Philippe 240",
+    "manufacturer": "Patek Philippe",
+    "type": "automatic",
+    "diameterMm": 27.5,
+    "frequencyVph": 21600,
+    "summary": "百達翡麗的超薄自動上鍊機芯，以偏心的 22K 金微型自動盤上鍊，含自動盤只有 2.53 mm 厚，也是許多複雜功能的基礎機芯。"
+  },
+  {
+    "id": "zenith-elite-670",
+    "brand": "zenith",
+    "name": "Zenith Elite 670",
+    "manufacturer": "Zenith",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "真力時 Elite 系列的薄型自動上鍊機芯，厚 3.47 mm，用於 Elite Classic 等錶款。"
+  },
+  {
+    "id": "nomos-duw3001",
+    "brand": "nomos",
+    "name": "NOMOS DUW 3001",
+    "manufacturer": "NOMOS Glashütte",
+    "type": "automatic",
+    "diameterMm": 28.8,
+    "frequencyVph": 21600,
+    "summary": "NOMOS 自製的薄型自動上鍊機芯（neomatik），高度只有 3.2 mm，搭配自製的 DUW 擺輪游絲系統，用於 Tangente neomatik 等錶款。"
+  },
+  {
+    "id": "cartier-1904mc",
+    "brand": "cartier",
+    "name": "Cartier 1904-PS MC",
+    "manufacturer": "Cartier",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "卡地亞 2010 年隨 Calibre de Cartier 推出的第一款自製自動上鍊機芯，小秒針（PS = petite seconde）、雙發條盒，自動盤裝在陶瓷滾珠軸承上。"
+  },
+  {
+    "id": "tudor-mt5612",
+    "brand": "tudor",
+    "name": "Tudor MT5612",
+    "manufacturer": "Tudor（Kenissi）",
+    "type": "automatic",
+    "diameterMm": 31.8,
+    "frequencyVph": 28800,
+    "summary": "帝舵的自動上鍊機芯，帶 3 點鐘瞬跳日期，COSC 認證、約 70 小時動力儲存，用於 Pelagos 潛水錶；由 Kenissi 製造。"
+  },
+  {
+    "id": "panerai-p6000",
+    "brand": "panerai",
+    "name": "Panerai P.6000",
+    "manufacturer": "Panerai",
+    "type": "manual",
+    "diameterMm": 34.97,
+    "frequencyVph": 21600,
+    "summary": "沛納海的手上鍊機芯，厚 4.5 mm、單發條盒提供 3 天動力儲存，用於 Radiomir 與 Luminor 的入門款。"
   }
 ]

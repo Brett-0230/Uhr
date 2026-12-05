@@ -197,5 +197,23 @@
     "founded": 1884,
     "description": "以計時錶與飛行錶聞名的瑞士品牌，Navitimer 的飛行計算尺外圈是代表特徵；2009 年推出自製計時機芯 B01。",
     "accent": "#c9a227"
+  },
+  {
+    "id": "panerai",
+    "name": "Panerai",
+    "nameZh": "沛納海",
+    "country": "義大利",
+    "founded": 1860,
+    "description": "源自佛羅倫斯的品牌，早年為義大利海軍製作潛水儀錶，Luminor、Radiomir 的大尺寸錶殼是代表特徵；機芯在瑞士納沙泰爾製造。",
+    "accent": "#2f6f6a"
+  },
+  {
+    "id": "blancpain",
+    "name": "Blancpain",
+    "nameZh": "寶珀",
+    "country": "瑞士",
+    "founded": 1735,
+    "description": "以「最古老的錶廠品牌」自居的瑞士製錶品牌，1953 年推出的 Fifty Fathoms 是現代潛水錶的先驅之一。",
+    "accent": "#1c3f73"
   }
 ]

@@ -33,6 +33,12 @@ export const MODEL_CONFIGS: ModelConfig[] = [
   { id: 'cartier-1847mc', diameterMm: 25.6, rotationDeg: -115, automatic: true },
   { id: 'zenith-el-primero-400b', diameterMm: 30.0, rotationDeg: 170, automatic: true },
   { id: 'breitling-b01', diameterMm: 30.0, rotationDeg: 45, automatic: true },
+  { id: 'rolex-3235', diameterMm: 28.5, rotationDeg: -50, automatic: true },
+  { id: 'eta-7750', diameterMm: 30.0, rotationDeg: 200, automatic: true },
+  { id: 'omega-8800', diameterMm: 26.0, rotationDeg: 75, automatic: true },
+  { id: 'seiko-6r35', diameterMm: 27.4, rotationDeg: -95, automatic: true },
+  { id: 'panerai-p9010', diameterMm: 31.0, rotationDeg: 130, automatic: true },
+  { id: 'blancpain-1315', diameterMm: 30.6, rotationDeg: -140, automatic: true },
 ];
 
 const only = process.argv[2];

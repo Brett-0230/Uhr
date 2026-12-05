@@ -178,5 +178,65 @@
     "diameterMm": 30.0,
     "frequencyVph": 28800,
     "summary": "百年靈自製的自動上鍊計時機芯，導柱輪與垂直離合、COSC 認證，2009 年起用於 Navitimer。"
+  },
+  {
+    "id": "rolex-3235",
+    "brand": "rolex",
+    "name": "Rolex 3235",
+    "manufacturer": "Rolex",
+    "type": "automatic",
+    "diameterMm": 28.5,
+    "frequencyVph": 28800,
+    "summary": "勞力士接替 3135 的新一代自動上鍊機芯，採用自家專利的 Chronergy 擒縱，發條盒壁減薄讓動力儲存提升到約 70 小時，共 201 個零件。"
+  },
+  {
+    "id": "eta-7750",
+    "brand": "eta",
+    "name": "ETA Valjoux 7750",
+    "manufacturer": "ETA（Valjoux）",
+    "type": "automatic",
+    "diameterMm": 30.0,
+    "frequencyVph": 28800,
+    "summary": "1974 年推出的自動上鍊計時機芯，是全世界最普及的機械計時機芯之一，至今仍被許多品牌採用。"
+  },
+  {
+    "id": "omega-8800",
+    "brand": "omega",
+    "name": "Omega 8800",
+    "manufacturer": "Omega",
+    "type": "automatic",
+    "diameterMm": 26.0,
+    "frequencyVph": 25200,
+    "summary": "歐米茄的同軸擒縱自動上鍊機芯，通過 METAS 大師天文台認證、可抗 15,000 高斯磁場，用於 34 mm 與 38 mm 的 Seamaster Aqua Terra 150M。"
+  },
+  {
+    "id": "seiko-6r35",
+    "brand": "seiko",
+    "name": "Seiko 6R35",
+    "manufacturer": "Seiko",
+    "type": "automatic",
+    "diameterMm": 27.4,
+    "frequencyVph": 21600,
+    "summary": "精工 6R 系列的自動上鍊機芯，可手上鍊，約 70 小時動力儲存，是 6R15 的升級版，用於許多 Prospex 與 Presage 錶款。"
+  },
+  {
+    "id": "panerai-p9010",
+    "brand": "panerai",
+    "name": "Panerai P.9010",
+    "manufacturer": "Panerai",
+    "type": "automatic",
+    "diameterMm": 31.0,
+    "frequencyVph": 28800,
+    "summary": "沛納海自製的自動上鍊機芯，厚度只有 6 mm，雙發條盒提供 3 天動力儲存，是 Luminor 系列的主力機芯。"
+  },
+  {
+    "id": "blancpain-1315",
+    "brand": "blancpain",
+    "name": "Blancpain 1315",
+    "manufacturer": "Blancpain",
+    "type": "automatic",
+    "diameterMm": 30.6,
+    "frequencyVph": 28800,
+    "summary": "寶珀的自動上鍊機芯，三個發條盒提供 5 天動力儲存，用於 Fifty Fathoms 五十噚潛水錶。"
   }
 ]

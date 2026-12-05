@@ -143,5 +143,59 @@
     "founded": 1845,
     "description": "源自德國薩克森的 Glashütte，1990 年兩德統一後重建，以德式夾板與手工雕花擺輪夾板著稱。",
     "accent": "#6b5a2e"
+  },
+  {
+    "id": "grand-seiko",
+    "name": "Grand Seiko",
+    "nameZh": "冠藍獅",
+    "country": "日本",
+    "founded": 1960,
+    "description": "精工 1960 年創立的高級錶系列，2017 年起成為獨立品牌；機芯、游絲與錶殼都在自家工坊製作。",
+    "accent": "#1f3b5c"
+  },
+  {
+    "id": "tudor",
+    "name": "Tudor",
+    "nameZh": "帝舵",
+    "country": "瑞士",
+    "founded": 1926,
+    "description": "勞力士創辦人 Hans Wilsdorf 創立的姊妹品牌，2015 年起推出自製機芯，以 Black Bay、Pelagos 潛水錶聞名。",
+    "accent": "#9b1c1f"
+  },
+  {
+    "id": "iwc",
+    "name": "IWC Schaffhausen",
+    "nameZh": "萬國錶",
+    "country": "瑞士",
+    "founded": 1868,
+    "description": "美國人 F. A. Jones 在瑞士沙夫豪森創立的製錶廠，以飛行員錶、Portugieser 葡萄牙系列及長動力自製機芯聞名。",
+    "accent": "#3b3b3b"
+  },
+  {
+    "id": "cartier",
+    "name": "Cartier",
+    "nameZh": "卡地亞",
+    "country": "法國",
+    "founded": 1847,
+    "description": "源自巴黎的珠寶與製錶品牌，Santos、Tank 等方形錶款影響深遠，近年推出多款自製機芯。",
+    "accent": "#a3102c"
+  },
+  {
+    "id": "zenith",
+    "name": "Zenith",
+    "nameZh": "真力時",
+    "country": "瑞士",
+    "founded": 1865,
+    "description": "創立於力洛克（Le Locle）的製錶廠，1969 年推出 El Primero 高振頻自動計時機芯。",
+    "accent": "#0d3c74"
+  },
+  {
+    "id": "breitling",
+    "name": "Breitling",
+    "nameZh": "百年靈",
+    "country": "瑞士",
+    "founded": 1884,
+    "description": "以計時錶與飛行錶聞名的瑞士品牌，Navitimer 的飛行計算尺外圈是代表特徵；2009 年推出自製計時機芯 B01。",
+    "accent": "#c9a227"
   }
 ]

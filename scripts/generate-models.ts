@@ -27,6 +27,12 @@ export const MODEL_CONFIGS: ModelConfig[] = [
   { id: 'ap-3120', diameterMm: 26.6, rotationDeg: 120, automatic: true },
   { id: 'jlc-899', diameterMm: 26.0, rotationDeg: -160, automatic: true },
   { id: 'lange-l121', diameterMm: 30.6, rotationDeg: 25, plate: 'german-silver', engravedCockSeed: 1845 },
+  { id: 'gs-9s65', diameterMm: 28.4, rotationDeg: 140, automatic: true },
+  { id: 'tudor-mt5602', diameterMm: 31.8, rotationDeg: -30, automatic: true },
+  { id: 'iwc-52010', diameterMm: 38.2, rotationDeg: 95, automatic: true },
+  { id: 'cartier-1847mc', diameterMm: 25.6, rotationDeg: -115, automatic: true },
+  { id: 'zenith-el-primero-400b', diameterMm: 30.0, rotationDeg: 170, automatic: true },
+  { id: 'breitling-b01', diameterMm: 30.0, rotationDeg: 45, automatic: true },
 ];
 
 const only = process.argv[2];

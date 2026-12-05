@@ -96,7 +96,7 @@ src/
 - `id`：小寫英數，機芯資料用它來指定品牌
 - `accent`：標誌圖塊外圈的顏色
 - `logo`（選填）：放在 `public/brands/` 的圖檔名稱（SVG 或 PNG，建議正方形、透明背景）。沒有提供時，會用品牌名稱自動產生文字標誌
-- `logoCredit`（選填）：標誌的出處，顯示在品牌頁上。目前 ETA、Seiko、Rolex、Omega、Vacheron Constantin、Patek Philippe、Audemars Piguet、Jaeger-LeCoultre 的標誌取自 Wikimedia Commons 上標為 Public domain（文字標誌不足以構成著作）的檔案；**商標權仍屬各品牌所有**，本專案只用於辨識品牌。Sellita、Miyota 與 A. Lange & Söhne 用自動產生的文字標誌
+- `logoCredit`（選填）：標誌的出處，顯示在品牌頁上。目前 ETA、Seiko、Rolex、Omega、Vacheron Constantin、Patek Philippe、Audemars Piguet、Jaeger-LeCoultre 的標誌取自 Wikimedia Commons 上標為 Public domain（文字標誌不足以構成著作）的檔案；**商標權仍屬各品牌所有**，本專案只用於辨識品牌。Sellita、Miyota、A. Lange & Söhne、Grand Seiko、Tudor、IWC、Cartier、Zenith、Breitling 用自動產生的文字標誌
 - 品牌的順序就是首頁顯示的順序
 
 ## 新增一款機芯
@@ -248,6 +248,7 @@ src/
 - 需要 UV 的兩種：UV 單位是 mm，從錶背方向平面投影（u = X、v = −Z）。所有夾板用同一個投影，波紋才會連續橫跨不同夾板，跟真的機芯一樣
 - 其他名稱的材質完全不處理。真實模型如果已經有自己的貼圖，保留原本的材質名稱即可
 - 示意模型的夾板顏色：`scripts/generate-models.ts` 裡設 `plate: 'german-silver'` 會改成德國銀（Glashütte 常見的淡金色），寶石改用金套筒加螺絲固定（目前用在朗格 L121.1）
+- 機芯厚度查不到可靠來源時，`specs.thicknessMm` 填 `null`，介面顯示 TODO（例如 Grand Seiko 9S65、IWC 52010）
 - 擺輪夾板雕花：設 `engravedCockSeed: <數字>` 會把擺輪夾板頂面換成程式產生的花卉雕刻（螺絲周圍一朵花、花葉延伸、細線框，依朗格官方描述）。種子不同紋路就不同，就像每片手刻都不一樣。目前只用在朗格 L121.1（官方說明其擺輪夾板為手工雕刻）
 
 ---
@@ -334,6 +335,12 @@ npm run dev
 | Audemars Piguet | 3120 | 自動 | 26.6 mm | 21,600 vph |
 | Jaeger-LeCoultre | 899/1 | 自動 | 26.0 mm | 28,800 vph |
 | A. Lange & Söhne | L121.1 | 手上鍊 | 30.6 mm | 21,600 vph |
+| Grand Seiko | 9S65 | 自動 | 28.4 mm | 28,800 vph |
+| Tudor | MT5602 | 自動 | 31.8 mm | 28,800 vph |
+| IWC | 52010 | 自動 | 38.2 mm | 28,800 vph |
+| Cartier | 1847 MC | 自動 | 25.6 mm | 28,800 vph |
+| Zenith | El Primero 400B | 自動（計時） | 30.0 mm | 36,000 vph |
+| Breitling | B01 | 自動（計時） | 30.0 mm | 28,800 vph |
 
 規格數字都附有來源（見各 `data.json` 的 `sources`），來源之間不一致的地方記在 `specNotes`。
 

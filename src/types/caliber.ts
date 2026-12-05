@@ -13,7 +13,8 @@ export interface CaliberSpecs {
   /** manual = 手上鍊，automatic = 自動上鍊 */
   type: MovementType;
   diameterMm: number;
-  thicknessMm: number;
+  /** 機芯厚度；查不到可靠來源時為 null（介面顯示 TODO） */
+  thicknessMm: number | null;
   jewels: number;
   /** 擺頻（每小時半擺數，vibrations per hour） */
   frequencyVph: number;

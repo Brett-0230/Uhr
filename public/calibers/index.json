@@ -118,5 +118,65 @@
     "diameterMm": 30.6,
     "frequencyVph": 21600,
     "summary": "Lange 1 自 2015 年起使用的手上鍊機芯：雙發條盒、大日期、偏心錶盤、自製游絲，共 368 個零件。"
+  },
+  {
+    "id": "gs-9s65",
+    "brand": "grand-seiko",
+    "name": "Grand Seiko 9S65",
+    "manufacturer": "Grand Seiko（Seiko）",
+    "type": "automatic",
+    "diameterMm": 28.4,
+    "frequencyVph": 28800,
+    "summary": "Grand Seiko 自製的自動上鍊機芯，約 72 小時動力儲存；以換向輪（reverser）上鍊，取代前代 9S55 的魔術槓桿。"
+  },
+  {
+    "id": "tudor-mt5602",
+    "brand": "tudor",
+    "name": "Tudor MT5602",
+    "manufacturer": "Tudor",
+    "type": "automatic",
+    "diameterMm": 31.8,
+    "frequencyVph": 28800,
+    "summary": "帝舵自製的三針自動上鍊機芯，COSC 認證、可變慣性擺輪搭配矽游絲，約 70 小時動力儲存；後續的 MT5602-U 通過 METAS 大師天文台認證。"
+  },
+  {
+    "id": "iwc-52010",
+    "brand": "iwc",
+    "name": "IWC 52010",
+    "manufacturer": "IWC Schaffhausen",
+    "type": "automatic",
+    "diameterMm": 38.2,
+    "frequencyVph": 28800,
+    "summary": "萬國錶 52000 系列的自動上鍊機芯：雙發條盒提供 7 天動力儲存，Pellaton 上鍊系統使用陶瓷零件，用於 Portugieser 葡萄牙自動腕錶。"
+  },
+  {
+    "id": "cartier-1847mc",
+    "brand": "cartier",
+    "name": "Cartier 1847 MC",
+    "manufacturer": "Cartier",
+    "type": "automatic",
+    "diameterMm": 25.6,
+    "frequencyVph": 28800,
+    "summary": "卡地亞自製的自動上鍊機芯，2015 年隨 Clé de Cartier 推出，之後用於新款 Santos de Cartier 等錶款；無日期版本為 1847-2 MC。"
+  },
+  {
+    "id": "zenith-el-primero-400b",
+    "brand": "zenith",
+    "name": "Zenith El Primero 400B",
+    "manufacturer": "Zenith",
+    "type": "automatic",
+    "diameterMm": 30.0,
+    "frequencyVph": 36000,
+    "summary": "真力時 1969 年推出的 El Primero 是最早的自動計時機芯之一，以 36,000 vph 高振頻著稱；400B 為改變日期位置的版本，共 326 個零件。"
+  },
+  {
+    "id": "breitling-b01",
+    "brand": "breitling",
+    "name": "Breitling B01",
+    "manufacturer": "Breitling",
+    "type": "automatic",
+    "diameterMm": 30.0,
+    "frequencyVph": 28800,
+    "summary": "百年靈自製的自動上鍊計時機芯，導柱輪與垂直離合、COSC 認證，2009 年起用於 Navitimer。"
   }
 ]

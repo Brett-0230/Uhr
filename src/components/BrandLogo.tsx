@@ -10,10 +10,13 @@ export function BrandLogo({ brand, size = 'md' }: { brand: Brand; size?: 'md' | 
   const url = brandLogoUrl(brand);
   // 橫向很長的文字標誌（寬高比 > 2.5）放寬一點，才不會在圓形裡顯得太小
   const [wide, setWide] = useState(false);
-  const long = brand.name.length > 10;
+  // 文字標誌依最長的單字縮小字級，避免超出圓框
+  const longestWord = Math.max(...brand.name.split(/\s+/).map((w) => w.length));
+  const long = brand.name.length > 10 || longestWord > 8;
+  const xlong = longestWord > 10;
   return (
     <div
-      className={`brand-logo ${size} ${url ? 'has-image' : ''} ${wide ? 'wide' : ''} ${long ? 'long' : ''}`} style={{ '--accent': brand.accent ?? '#d4ab5f' } as React.CSSProperties}>
+      className={`brand-logo ${size} ${url ? 'has-image' : ''} ${wide ? 'wide' : ''} ${long ? 'long' : ''} ${xlong ? 'xlong' : ''}`} style={{ '--accent': brand.accent ?? '#d4ab5f' } as React.CSSProperties}>
       {url ? (
         <img
           src={url}
